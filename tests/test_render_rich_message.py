@@ -89,15 +89,15 @@ class RenderRichMessageTests(unittest.TestCase):
             semantic_roles=(SemanticRole.GEO_POINT,),
             intents=(VisualIntent.GEO_LOCATION,),
             evidence=(
-                VisualDatum(
+                VisualDatum.from_source(
                     label="Latitude",
-                    value="1.3521",
+                    source_value=1.3521,
                     role=SemanticRole.GEO_POINT,
                     source_path="$.latitude",
                 ),
-                VisualDatum(
+                VisualDatum.from_source(
                     label="Longitude",
-                    value="103.8198",
+                    source_value=103.8198,
                     role=SemanticRole.GEO_POINT,
                     source_path="$.longitude",
                 ),
@@ -112,6 +112,163 @@ class RenderRichMessageTests(unittest.TestCase):
             "$.longitude",
         )
         self.assertEqual(rendered["fallback"]["format"], "html")
+
+    def test_native_location_rejects_audit_only_and_cross_parent_coordinates(self):
+        def geo_spec(evidence):
+            return make_visual_spec(
+                primary_question="Where is the event?",
+                headline="Event point",
+                answer="",
+                semantic_roles=(SemanticRole.GEO_POINT,),
+                intents=(VisualIntent.GEO_LOCATION,),
+                evidence=evidence,
+                scores=ModalityScores(90, 20, 0),
+            )
+
+        audit_only = geo_spec(
+            (
+                VisualDatum(
+                    label="Latitude",
+                    value="1.3521",
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.feature_gate.latitude",
+                ),
+                VisualDatum(
+                    label="Longitude",
+                    value="103.8198",
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.feature_gate.longitude",
+                ),
+            )
+        )
+        self.assertEqual(render_message(audit_only)["selected_format"], "html")
+
+        cross_parent = geo_spec(
+            (
+                VisualDatum(
+                    label="Latitude",
+                    value="1.3521",
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.a.lat",
+                ),
+                VisualDatum(
+                    label="Longitude",
+                    value="103.8198",
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.b.lon",
+                ),
+            )
+        )
+        self.assertEqual(render_message(cross_parent)["selected_format"], "html")
+
+    def test_native_location_accepts_one_typed_composite_but_not_booleans(self):
+        def render_point(source_value):
+            spec = make_visual_spec(
+                primary_question="Where is the event?",
+                headline="Event point",
+                answer="",
+                semantic_roles=(SemanticRole.GEO_POINT,),
+                intents=(VisualIntent.GEO_LOCATION,),
+                evidence=(
+                    VisualDatum.from_source(
+                        label="Point",
+                        source_value=source_value,
+                        role=SemanticRole.GEO_POINT,
+                        source_path="$.point",
+                    ),
+                ),
+                scores=ModalityScores(90, 20, 0),
+            )
+            return render_message(spec)
+
+        valid = render_point({"lat": 1.3521, "lon": 103.8198})
+        self.assertEqual(valid["selected_format"], "native_location")
+        self.assertEqual(valid["payload"]["source_paths"]["latitude"], "$.point")
+
+        boolean = render_point({"lat": True, "lon": False})
+        self.assertEqual(boolean["selected_format"], "html")
+
+        numeric_strings = render_point({"lat": "1.3521", "lon": "103.8198"})
+        self.assertEqual(numeric_strings["selected_format"], "html")
+
+    def test_native_location_rejects_typed_scalar_numeric_strings(self):
+        spec = make_visual_spec(
+            primary_question="Where is the event?",
+            headline="Event point",
+            answer="",
+            semantic_roles=(SemanticRole.GEO_POINT,),
+            intents=(VisualIntent.GEO_LOCATION,),
+            evidence=(
+                VisualDatum.from_source(
+                    label="Latitude",
+                    source_value="1.3521",
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.latitude",
+                ),
+                VisualDatum.from_source(
+                    label="Longitude",
+                    source_value="103.8198",
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.longitude",
+                ),
+            ),
+            scores=ModalityScores(90, 20, 0),
+        )
+        self.assertEqual(render_message(spec)["selected_format"], "html")
+
+    def test_native_location_rejects_mixed_and_duplicate_coordinate_claims(self):
+        def render_geo(evidence):
+            spec = make_visual_spec(
+                primary_question="Where is the event?",
+                headline="Event point",
+                answer="",
+                semantic_roles=(SemanticRole.GEO_POINT,),
+                intents=(VisualIntent.GEO_LOCATION,),
+                evidence=evidence,
+                scores=ModalityScores(90, 20, 0),
+            )
+            return render_message(spec)
+
+        mixed = render_geo(
+            (
+                VisualDatum.from_source(
+                    label="Point",
+                    source_value={"lat": 1.3521, "lon": 103.8198},
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.point",
+                ),
+                VisualDatum.from_source(
+                    label="Latitude",
+                    source_value=1.3521,
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.latitude",
+                ),
+                VisualDatum.from_source(
+                    label="Longitude",
+                    source_value=103.8198,
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.longitude",
+                ),
+            )
+        )
+        self.assertEqual(mixed["selected_format"], "html")
+
+        duplicate_aliases = render_geo(
+            (
+                VisualDatum.from_source(
+                    label="Point",
+                    source_value={
+                        "latitude": 1.3521,
+                        "lat": 1.0,
+                        "longitude": 103.8198,
+                        "lon": 103.0,
+                    },
+                    role=SemanticRole.GEO_POINT,
+                    source_path="$.point",
+                ),
+            )
+        )
+        self.assertEqual(duplicate_aliases["selected_format"], "html")
 
     def test_html_tight_budget_uses_lossless_continuations(self):
         gate = FeatureGate(rich_messages=False, max_html_chars=80)

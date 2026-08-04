@@ -1,0 +1,29 @@
+{
+  "title": "信号漏斗（合成示例）",
+  "counts": {
+    "input": "输入：17",
+    "candidates": "候选：3",
+    "kept": "保留：1"
+  },
+  "summary": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+  "source": "来源：TG Watch 合成数据",
+  "timestamp": "时间：2026-08-03 21:00 SGT",
+  "graph": {
+    "node_ids": [
+      "input",
+      "candidates",
+      "kept"
+    ],
+    "edges": [
+      {
+        "source": "input",
+        "target": "candidates"
+      },
+      {
+        "source": "candidates",
+        "target": "kept"
+      }
+    ],
+    "directed": true
+  }
+}

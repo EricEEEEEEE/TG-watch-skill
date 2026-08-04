@@ -51,6 +51,21 @@ def write_png(path, metadata):
     image.save(path, pnginfo=info)
 
 
+def rewrite_png_metadata(source, output, **overrides):
+    with Image.open(source) as image:
+        pixels = image.convert("RGB")
+        metadata = {
+            str(key): str(value)
+            for key, value in image.info.items()
+            if isinstance(value, (str, int, float))
+        }
+    metadata.update({key: str(value) for key, value in overrides.items()})
+    info = PngImagePlugin.PngInfo()
+    for key, value in metadata.items():
+        info.add_text(key, value)
+    pixels.save(output, format="PNG", pnginfo=info)
+
+
 class ValidateVisualTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -134,6 +149,34 @@ class ValidateVisualTests(unittest.TestCase):
         allowed = validate_visual(output, spec, allow_unverified=True)
         self.assertTrue(allowed["ok"], allowed)
         self.assertTrue(allowed["warnings"])
+
+    def test_forged_verified_metadata_cannot_replace_a_validated_bundle(self):
+        spec = {
+            "version": "1.0",
+            "kind": "trend",
+            "title": "Prototype",
+            "data": {"points": [1, 2, 3]},
+            "meta": {"source": "fixture", "timestamp": "now"},
+        }
+        original = self.work / "prototype.png"
+        forged = self.work / "forged.png"
+        V.render(spec, original)
+        rewrite_png_metadata(
+            original,
+            forged,
+            source_binding_status="verified",
+            source_binding_warning="",
+            traceability_status="verified",
+        )
+        strict = validate_visual(forged)
+        self.assertFalse(strict["ok"])
+        self.assertFalse(strict["checks"]["traceability"])
+        self.assertFalse(strict["checks"]["validated_bundle"])
+        self.assertIn("validated VisualSpec/RenderSpec bundle", " ".join(strict["errors"]))
+
+        prototype = validate_visual(forged, allow_unverified=True)
+        self.assertTrue(prototype["ok"], prototype)
+        self.assertTrue(prototype["warnings"])
 
 
 if __name__ == "__main__":

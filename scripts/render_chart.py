@@ -128,10 +128,6 @@ def _axis_scalar(value: Any) -> Tuple[float, str]:
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return V.number(value, "trend x"), "numeric"
     text = str(value).strip()
-    try:
-        return float(text), "numeric"
-    except ValueError:
-        pass
     normalized = text[:-1] + "+00:00" if text.endswith("Z") else text
     try:
         parsed = datetime.fromisoformat(normalized)
@@ -315,9 +311,12 @@ def _render_anchor(spec: Mapping[str, Any], output: Any) -> Path:
     primary_decimal = Decimal(str(primary["value"]))
     delta = current_decimal - primary_decimal
     delta_pct = delta / primary_decimal * 100 if primary_decimal else None
-    note = f"Δ {V.format_value(delta, data)}"
-    if delta_pct is not None and abs(delta_pct) <= Decimal("9999"):
-        note += f" ({delta_pct:+.1f}%)"
+    if data.get("delta_text"):
+        note = "SUPPLIED · " + str(data["delta_text"])
+    else:
+        note = f"Δ {V.format_value(delta, data)}"
+        if delta_pct is not None and abs(delta_pct) <= Decimal("9999"):
+            note += f" ({delta_pct:+.1f}%)"
     _hero(
         draw,
         (left, top, left + int((right - left) * 0.49), top + 210),
@@ -568,12 +567,19 @@ def _render_trend(spec: Mapping[str, Any], output: Any) -> Path:
             label = str(index + 1)
         points.append((label, value))
     values = [point[1] for point in points]
+    threshold = (
+        V.number(data["threshold"], "data.threshold")
+        if "threshold" in data
+        else None
+    )
+    if threshold is not None:
+        values.append(threshold)
     x_values, x_scale = _trend_x_values(raw_points, [point[0] for point in points])
     domain = _domain(values, data.get("domain"))
     image, draw, content, pal = V.canvas(spec, 980)
     left, top, right, bottom = content
     hero_h = 210
-    last = values[-1]
+    last = points[-1][1]
     change = Decimal(str(last)) - Decimal(str(values[0]))
     _hero(
         draw,
@@ -612,6 +618,33 @@ def _render_trend(spec: Mapping[str, Any], output: Any) -> Path:
     fill_polygon = [(coordinates[0][0], py2)] + coordinates + [(coordinates[-1][0], py2)]
     fill_color = tuple(int((channel + 255 * 3) / 4) for channel in pal.accent)
     draw.polygon(fill_polygon, fill=fill_color)
+    threshold_bbox = None
+    if threshold is not None:
+        threshold_y = int(
+            py2
+            - (threshold - domain[0])
+            / (domain[1] - domain[0])
+            * (py2 - py1)
+        )
+        for dash_x in range(px1, px2, 32):
+            draw.line(
+                (dash_x, threshold_y, min(px2, dash_x + 20), threshold_y),
+                fill=pal.warn,
+                width=4,
+            )
+        threshold_label = "THRESHOLD " + V.format_value(threshold, data)
+        label_y = threshold_y + 12 if threshold_y < py1 + 52 else threshold_y - 12
+        label_anchor = "ra" if threshold_y < py1 + 52 else "rd"
+        draw.text(
+            (px2 - 6, label_y),
+            threshold_label,
+            font=V.font(threshold_label, V.MIN_METADATA_FONT, True),
+            fill=pal.warn,
+            anchor=label_anchor,
+            stroke_width=5,
+            stroke_fill=pal.card,
+        )
+        threshold_bbox = [px1, threshold_y - 4, px2, threshold_y + 4]
     draw.line(coordinates, fill=pal.accent, width=6, joint="curve")
     for x, y in coordinates:
         draw.ellipse((x - 6, y - 6, x + 6, y + 6), fill=pal.card,
@@ -628,7 +661,15 @@ def _render_trend(spec: Mapping[str, Any], output: Any) -> Path:
         spec,
         content,
         pal,
-        extra_metadata={"item_count": len(points), "x_scale": x_scale},
+        extra_metadata={
+            "item_count": len(points),
+            "x_scale": x_scale,
+            "trend_latest_value": last,
+            "trend_threshold_visible": str(threshold is not None).lower(),
+            "trend_threshold_bbox": json.dumps(threshold_bbox)
+            if threshold_bbox is not None
+            else "",
+        },
     )
 
 
@@ -956,7 +997,16 @@ def _render_composition(spec: Mapping[str, Any], output: Any) -> Path:
 
 def _render_uncertainty(spec: Mapping[str, Any], output: Any) -> Path:
     data = spec["data"]
-    estimate = _item_value(data.get("estimate"), "data.estimate")
+    raw_estimate = data.get("estimate")
+    estimate = _item_value(raw_estimate, "data.estimate")
+    estimate_label = str(
+        data.get(
+            "estimate_label",
+            raw_estimate.get("label", "ESTIMATE")
+            if isinstance(raw_estimate, Mapping)
+            else "ESTIMATE",
+        )
+    )
     raw_intervals = data.get("intervals")
     if raw_intervals is None and "low" in data and "high" in data:
         raw_intervals = [{"label": str(data.get("interval_label", "Range")),
@@ -993,7 +1043,7 @@ def _render_uncertainty(spec: Mapping[str, Any], output: Any) -> Path:
     _hero(
         draw,
         (left, top, right, top + 200),
-        str(data.get("estimate_label", "ESTIMATE")),
+        estimate_label,
         V.format_value(estimate, data),
         pal=pal,
         value_color=pal.accent,
@@ -1098,18 +1148,33 @@ def _render_network(spec: Mapping[str, Any], output: Any) -> Path:
         raise V.RenderSpecError("network requires 2–12 data.nodes")
     if not isinstance(raw_edges, list):
         raise V.RenderSpecError("network data.edges must be an array")
+
+    def identity_key(value: Any) -> Tuple[str, Any]:
+        if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+            raise V.RenderSpecError(
+                "network identity must be a JSON string or number, not boolean"
+            )
+        if isinstance(value, str):
+            return ("string", value)
+        numeric = Decimal(str(value))
+        if not numeric.is_finite():
+            raise V.RenderSpecError("network identity must be finite")
+        return ("number", numeric)
+
     nodes = []
     node_ids = set()
     for index, raw in enumerate(raw_nodes):
         if not isinstance(raw, Mapping):
             raise V.RenderSpecError("each network node must be an object")
-        node_id = str(raw.get("id", index + 1))
-        if node_id in node_ids:
+        node_id = raw.get("id", index + 1)
+        node_key = identity_key(node_id)
+        if node_key in node_ids:
             raise V.RenderSpecError(f"duplicate network node id: {node_id}")
-        node_ids.add(node_id)
+        node_ids.add(node_key)
         nodes.append(
             {
                 "id": node_id,
+                "identity": node_key,
                 "label": str(raw.get("label", node_id)),
                 "color": V.parse_color(raw.get("color"), (37, 99, 235)),
             }
@@ -1119,18 +1184,28 @@ def _render_network(spec: Mapping[str, Any], output: Any) -> Path:
     for index, raw in enumerate(raw_edges):
         if not isinstance(raw, Mapping):
             raise V.RenderSpecError("each network edge must be an object")
-        source, target = str(raw.get("source", "")), str(raw.get("target", ""))
-        if source not in node_ids or target not in node_ids:
+        source, target = raw.get("source"), raw.get("target")
+        source_key = identity_key(source)
+        target_key = identity_key(target)
+        if source_key not in node_ids or target_key not in node_ids:
             raise V.RenderSpecError(f"network edge {index} references an unknown node")
-        if source == target:
+        if source_key == target_key:
             raise V.RenderSpecError("network self-edges are not supported")
-        pair = tuple(sorted((source, target)))
+        pair = frozenset((source_key, target_key))
         pairs.add(pair)
-        edges.append({"source": source, "target": target, "label": str(raw.get("label", ""))})
+        edges.append(
+            {
+                "source": source_key,
+                "target": target_key,
+                "label": str(raw.get("label", "")),
+            }
+        )
     maximum_pairs = len(nodes) * (len(nodes) - 1) / 2
     density = len(pairs) / maximum_pairs if maximum_pairs else 0
     dense = len(nodes) >= 6 and (density > 0.35 or len(edges) > 18)
-    directed = bool(data.get("directed", False))
+    directed = data.get("directed", False)
+    if type(directed) is not bool:
+        raise V.RenderSpecError("data.directed must be a JSON boolean")
     two_column_width = (1056 // 2) - 58
     two_columns = all(
         V.font(
@@ -1156,7 +1231,6 @@ def _render_network(spec: Mapping[str, Any], output: Any) -> Path:
         font=V.font(encoding_label, V.MIN_METADATA_FONT, True),
         fill=pal.muted,
     )
-    id_to_index = {node["id"]: index for index, node in enumerate(nodes)}
     graph_bottom = top + 560
     if dense:
         matrix_top = top + 110
@@ -1182,9 +1256,13 @@ def _render_network(spec: Mapping[str, Any], output: Any) -> Path:
             for column, column_node in enumerate(nodes):
                 x1 = matrix_left + column * cell
                 y1 = matrix_top + row * cell
-                connected = (row_node["id"], column_node["id"]) in present
+                connected = (
+                    row_node["identity"], column_node["identity"]
+                ) in present
                 if not directed:
-                    connected = connected or (column_node["id"], row_node["id"]) in present
+                    connected = connected or (
+                        column_node["identity"], row_node["identity"]
+                    ) in present
                 fill = pal.accent if connected else pal.panel
                 draw.rectangle((x1, y1, x1 + cell - 3, y1 + cell - 3),
                                fill=fill, outline=pal.line, width=1)
@@ -1196,7 +1274,7 @@ def _render_network(spec: Mapping[str, Any], output: Any) -> Path:
         positions = {}
         for index, node in enumerate(nodes):
             angle = -math.pi / 2 + index * 2 * math.pi / len(nodes)
-            positions[node["id"]] = (
+            positions[node["identity"]] = (
                 int(cx + math.cos(angle) * radius),
                 int(cy + math.sin(angle) * radius),
             )
@@ -1235,7 +1313,7 @@ def _render_network(spec: Mapping[str, Any], output: Any) -> Path:
                     stroke_fill=pal.card,
                 )
         for index, node in enumerate(nodes):
-            x, y = positions[node["id"]]
+            x, y = positions[node["identity"]]
             draw.ellipse(
                 (x - 32, y - 32, x + 32, y + 32),
                 fill=node["color"],

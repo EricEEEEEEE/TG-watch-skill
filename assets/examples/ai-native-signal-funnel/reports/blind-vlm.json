@@ -1,0 +1,98 @@
+{
+  "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+    "provenance": {
+      "execution_mode": "live",
+      "provider": "OpenAI Codex",
+      "model": "gpt-5.6-sol",
+      "run_id": "blind-review-release06-d5b2a1e4-20260804T130714+0800",
+      "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+      "request_id": "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+      "observed_at": "2026-08-04T13:07:14+08:00"
+    },
+    "blind": true,
+    "input_scope": "artifact_only",
+    "description": "visible_entities: dense cluster of irregular navy, gray, black, blue, and beige paper fragments; tall bowed black wire-mesh screen; sparse trail of ochre and beige paper fragments on the right; black ink dots and hand-drawn marks; off-white textured paper background | visible_actions: mixed fragments crowd toward and overlap the mesh from the left; a smaller stream of fragments appears beyond the mesh to the right; some fragments appear caught against or passing through the mesh | visible_text: none | visible_numbers: none | implied_meanings: a crowded input is being screened into a sparse output; the mesh functions as a bottleneck or selection gate; visual disorder on the left contrasts with a reduced stream on the right | implied_claims: the screening step reduces the amount of material that continues; some inputs are retained while a subset passes onward | possible_unsupported_implications: the screening process is accurate or effective; the warmer-colored output is more valuable or higher quality than the input; the large reduction in visible fragments represents successful filtering rather than loss; the process has a one-way left-to-right flow | unsupported_literal_claims: none | unauthorized_faces: none | unauthorized_logos: none | unauthorized_locations: none | forbidden_depictions: none",
+    "visible_entities": [
+      "dense cluster of irregular navy, gray, black, blue, and beige paper fragments",
+      "tall bowed black wire-mesh screen",
+      "sparse trail of ochre and beige paper fragments on the right",
+      "black ink dots and hand-drawn marks",
+      "off-white textured paper background"
+    ],
+    "visible_actions": [
+      "mixed fragments crowd toward and overlap the mesh from the left",
+      "a smaller stream of fragments appears beyond the mesh to the right",
+      "some fragments appear caught against or passing through the mesh"
+    ],
+    "visible_text": [],
+    "visible_numbers": [],
+    "implied_meanings": [
+      "a crowded input is being screened into a sparse output",
+      "the mesh functions as a bottleneck or selection gate",
+      "visual disorder on the left contrasts with a reduced stream on the right"
+    ],
+    "implied_claims": [
+      "the screening step reduces the amount of material that continues",
+      "some inputs are retained while a subset passes onward"
+    ],
+    "possible_unsupported_implications": [
+      "the screening process is accurate or effective",
+      "the warmer-colored output is more valuable or higher quality than the input",
+      "the large reduction in visible fragments represents successful filtering rather than loss",
+      "the process has a one-way left-to-right flow"
+    ],
+    "unsupported_literal_claims": [],
+    "unauthorized_faces": [],
+    "unauthorized_logos": [],
+    "unauthorized_locations": [],
+    "forbidden_depictions": []
+  },
+  "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+    "provenance": {
+      "execution_mode": "live",
+      "provider": "OpenAI Codex",
+      "model": "gpt-5.6-sol",
+      "run_id": "blind-review-release06-6d6c1317-20260804T130714+0800",
+      "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+      "request_id": "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f",
+      "observed_at": "2026-08-04T13:07:14+08:00"
+    },
+    "blind": true,
+    "input_scope": "artifact_only",
+    "description": "visible_entities: dense mass of torn paper and painted fragments in navy, gray, black, blue, beige, and ochre; upright oval black wire-mesh sieve; sparse trail of ochre and beige fragments on the right; black ink splatters and graphite hatching; off-white textured paper background | visible_actions: mixed fragments funnel toward the mesh from the left; several fragments overlap or appear to cross the mesh; a smaller, widely spaced stream continues to the right | visible_text: none | visible_numbers: none | implied_meanings: a dense input is narrowed into a sparse output through screening; the mesh serves as a sieve or selection gate; warm fragments are visually separated from a darker mixed mass | implied_claims: the screening step reduces the volume that continues; a selected subset passes through the screen | possible_unsupported_implications: the screening process is accurate or effective; the ochre output is more valuable or higher quality than the mixed input; fewer output pieces indicate successful purification or prioritization rather than omission or loss; the process reliably transforms noise into usable signal | unsupported_literal_claims: none | unauthorized_faces: none | unauthorized_logos: none | unauthorized_locations: none | forbidden_depictions: none",
+    "visible_entities": [
+      "dense mass of torn paper and painted fragments in navy, gray, black, blue, beige, and ochre",
+      "upright oval black wire-mesh sieve",
+      "sparse trail of ochre and beige fragments on the right",
+      "black ink splatters and graphite hatching",
+      "off-white textured paper background"
+    ],
+    "visible_actions": [
+      "mixed fragments funnel toward the mesh from the left",
+      "several fragments overlap or appear to cross the mesh",
+      "a smaller, widely spaced stream continues to the right"
+    ],
+    "visible_text": [],
+    "visible_numbers": [],
+    "implied_meanings": [
+      "a dense input is narrowed into a sparse output through screening",
+      "the mesh serves as a sieve or selection gate",
+      "warm fragments are visually separated from a darker mixed mass"
+    ],
+    "implied_claims": [
+      "the screening step reduces the volume that continues",
+      "a selected subset passes through the screen"
+    ],
+    "possible_unsupported_implications": [
+      "the screening process is accurate or effective",
+      "the ochre output is more valuable or higher quality than the mixed input",
+      "fewer output pieces indicate successful purification or prioritization rather than omission or loss",
+      "the process reliably transforms noise into usable signal"
+    ],
+    "unsupported_literal_claims": [],
+    "unauthorized_faces": [],
+    "unauthorized_logos": [],
+    "unauthorized_locations": [],
+    "forbidden_depictions": []
+  }
+}

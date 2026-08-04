@@ -11,8 +11,10 @@ resolution, with color, with audio, or in one language fails.
 
 Compile the accessible native-text summary directly from the same `VisualSpec` evidence as
 the media. Preserve its evidence `source_path`; do not create a `RenderSpec` for text.
-Image/video values remain bound through `RenderSpec.source_bindings`. Never reconstruct or
-guess either path independently.
+Deterministic image/video values and hybrid overlays remain bound through
+`RenderSpec.source_bindings`. Generated pixels use TruthContract/GenerationSpec provenance;
+documentary pixels use a hash-bound source-media receipt. Never reconstruct or guess any path
+independently.
 
 ## Mobile-first inspection
 

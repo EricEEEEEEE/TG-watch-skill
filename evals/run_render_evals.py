@@ -63,30 +63,22 @@ def _safe_name(value: str) -> str:
     return normalized or "case"
 
 
-def _evidence_values(spec: VisualSpec) -> Dict[str, str]:
-    return {datum.source_path: datum.value for datum in spec.evidence}
+def _evidence_values(spec: VisualSpec) -> Dict[str, Any]:
+    return {
+        datum.source_path: (
+            json.loads(datum.source_value_json)
+            if datum.source_value_json is not None
+            else datum.value
+        )
+        for datum in spec.evidence
+    }
 
 
 def _source_value(spec: VisualSpec, source_path: str) -> Any:
     values = _evidence_values(spec)
     if source_path not in values:
         raise CompileError("VisualSpec evidence is missing %s" % source_path)
-    raw: Any = values[source_path]
-    if isinstance(raw, str):
-        stripped = raw.strip()
-        if stripped.startswith(("[", "{")):
-            try:
-                return json.loads(stripped)
-            except json.JSONDecodeError:
-                pass
-        if stripped in {"true", "false", "null"}:
-            return json.loads(stripped)
-        try:
-            if re.fullmatch(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?", stripped):
-                return json.loads(stripped)
-        except json.JSONDecodeError:
-            pass
-    return raw
+    return values[source_path]
 
 
 def _has_evidence(spec: VisualSpec, source_path: str) -> bool:
@@ -141,10 +133,6 @@ class _RenderCompiler:
             self.meta["source"] = self.direct("meta.source", "$.source")
         if _has_evidence(self.spec, "$.timestamp"):
             self.meta["timestamp"] = self.direct("meta.timestamp", "$.timestamp")
-        if _has_evidence(self.spec, "$.confidence_interval"):
-            self.meta["uncertainty"] = self.direct(
-                "meta.uncertainty", "$.confidence_interval"
-            )
 
     def decimals_for(self, *source_paths: str) -> None:
         """Preserve supplied precision while hiding binary-float artifacts."""
@@ -204,13 +192,6 @@ class _RenderCompiler:
                     "image/video answer must copy a traceable payload field"
                 )
             subtitle = str(self.derived("subtitle", "copy", (answer_source,)))
-        elif _has_evidence(self.spec, "$.confidence"):
-            subtitle = str(_source_value(self.spec, "$.confidence"))
-            self.bindings["subtitle"] = {
-                "inputs": ["$.confidence"],
-                "operation": "copy",
-                "verified_result": subtitle,
-            }
         render_spec = {
             "version": "1.0",
             "kind": kind,
@@ -237,10 +218,16 @@ class _RenderCompiler:
             current_path, anchor_path = "$.current_price", "$.fair_anchor_price"
             self.data["current_label"] = "PRICE"
             self.data["anchor_label"] = "FAIR"
+            self.data["delta_text"] = self.derived(
+                "data.delta_text", "format_percent", ("$.discount_percent",)
+            )
         elif intent == "spread":
             current_path, anchor_path = "$.bid", "$.ask"
             self.data["current_label"] = "BID"
             self.data["anchor_label"] = "ASK"
+            self.data["delta_text"] = self.derived(
+                "data.delta_text", "format_value_unit", ("$.spread", "$.unit")
+            )
         else:
             current_path, anchor_path = "$.value", "$.anchor"
             self.data["current_label"] = "CURRENT"
@@ -304,6 +291,10 @@ class _RenderCompiler:
         if _has_evidence(self.spec, "$.distance") and _has_evidence(
             self.spec, "$.unit"
         ):
+            # The formatted label is the sole visible distance encoding. Keep
+            # the unit as an operation input, not as a renderer-ignored affix.
+            self.data.pop("unit", None)
+            self.bindings.pop("data.unit", None)
             self.data["distance_label"] = self.derived(
                 "data.distance_label",
                 "format_value_unit",

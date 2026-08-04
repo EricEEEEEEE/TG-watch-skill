@@ -1,0 +1,3299 @@
+{
+  "schema_version": "1.0",
+  "release_tier": "live",
+  "source_payload_artifact": {
+    "path": "source-payload.json",
+    "sha256": "2a934cb236a8e257f3ac2b7d37a243850eda9b0ccc48c1b2380f4ef22ee8054a"
+  },
+  "visual_spec": {
+    "schema_version": "2.0",
+    "primary_question": "多源输入被筛选后，如何一眼看懂从噪声到单一方向的机制？",
+    "headline": "信号漏斗（合成示例）",
+    "answer": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+    "semantic_roles": [
+      "scalar",
+      "status",
+      "source",
+      "time",
+      "network"
+    ],
+    "intents": [
+      "network",
+      "digest"
+    ],
+    "evidence": [
+      {
+        "label": "标题",
+        "value": "信号漏斗（合成示例）",
+        "role": "status",
+        "source_path": "$.title"
+      },
+      {
+        "label": "输入",
+        "value": "输入：17",
+        "role": "scalar",
+        "source_path": "$.counts.input"
+      },
+      {
+        "label": "候选",
+        "value": "候选：3",
+        "role": "scalar",
+        "source_path": "$.counts.candidates"
+      },
+      {
+        "label": "保留",
+        "value": "保留：1",
+        "role": "scalar",
+        "source_path": "$.counts.kept"
+      },
+      {
+        "label": "结论",
+        "value": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+        "role": "status",
+        "source_path": "$.summary"
+      },
+      {
+        "label": "来源",
+        "value": "来源：TG Watch 合成数据",
+        "role": "source",
+        "source_path": "$.source"
+      },
+      {
+        "label": "时间",
+        "value": "时间：2026-08-03 21:00 SGT",
+        "role": "time",
+        "source_path": "$.timestamp"
+      }
+    ],
+    "scores": {
+      "text": 62,
+      "image": 88,
+      "video": 28
+    },
+    "selected_modality": "image",
+    "delivery_format": "photo",
+    "fallback_chain": [
+      "image",
+      "text"
+    ],
+    "selection_reason": "AI 插画解释信号筛选机制；确定性叠加层和 native caption 承载全部事实。",
+    "grammar": "illustrated-infographic",
+    "feature_gate": {
+      "rich_messages": false,
+      "images": true,
+      "videos": true,
+      "max_rich_text_chars": 32768,
+      "max_html_chars": 4096
+    },
+    "warnings": [
+      "Synthetic fixture; not a real alert or event."
+    ],
+    "representation_role": "hybrid",
+    "narrative_roles": [
+      "mechanism",
+      "tension",
+      "theme"
+    ],
+    "model_gate": {
+      "llm_planner": true,
+      "image_generator": true,
+      "video_generator": false,
+      "vision_critic": true,
+      "ocr": true,
+      "external_payload_allowed": true
+    },
+    "strategy_fallback_chain": [
+      "hybrid-image",
+      "deterministic-image",
+      "text"
+    ]
+  },
+  "generation_spec": {
+    "version": "1.0",
+    "representation_role": "hybrid",
+    "kind": "illustrated-infographic",
+    "aspect_ratio": "1:1",
+    "prompt": "Use case: illustration-story\nAsset type: tg watch telegram ai-native visual-system release sample\nPrimary request: Create an unmistakably hand-made editorial paper-collage illustration of a provisional signal-sorting metaphor. Abstract signal fragments drift from the left into one hand-drawn filtering mesh near the center. The muted amber path continues from the hand-drawn filtering mesh toward the quiet open right edge. The visible metaphor categories are abstract signal fragments, the hand-drawn filtering mesh, and the muted amber path.\nStyle/medium: hand-cut editorial paper collage with visible imperfect edges, loose ink marks, restrained halftone, asymmetry, serious neutral tone, unmistakably illustrated, provisional, and analog\nComposition/framing: square composition; generous safe margins; quiet open space on the right; strong contrast readable at reduced scale\nColor palette: deep graphite and navy paper, muted slate, subdued amber, small muted cyan accents\nTruth posture: purely symbolic, visibly interpretive, and uncertain.",
+    "negative_prompt": "Exclude embedded text, numerals, interface graphics, logos, flags, maps, faces, documentary scenes, literal real-world objects, technical diagrams, precision targets, endpoint markers, success symbols, factual numbers, countable groups, luminous gold, and authoritative glow. Exclude any visual implication of accuracy, confidence, priority, objectivity, completeness, reliability, value, deployment, scale, superiority, success, or causality.",
+    "provider_prompt_mode": "single-field",
+    "candidate_count": 2,
+    "max_generation_rounds": 2,
+    "truth_contract": {
+      "claims": [
+        {
+          "id": "title",
+          "text": "信号漏斗（合成示例）",
+          "source_paths": [
+            "$.title"
+          ],
+          "source_template": "{0}",
+          "risk": "descriptive",
+          "role": "status",
+          "sensitivity": "standard",
+          "depiction_permission": "text-only",
+          "allowed_entities": [],
+          "prohibited_inferences": []
+        },
+        {
+          "id": "input",
+          "text": "输入：17",
+          "source_paths": [
+            "$.counts.input"
+          ],
+          "source_template": "{0}",
+          "risk": "exact",
+          "role": "metric",
+          "sensitivity": "standard",
+          "depiction_permission": "text-only",
+          "allowed_entities": [],
+          "prohibited_inferences": []
+        },
+        {
+          "id": "candidates",
+          "text": "候选：3",
+          "source_paths": [
+            "$.counts.candidates"
+          ],
+          "source_template": "{0}",
+          "risk": "exact",
+          "role": "metric",
+          "sensitivity": "standard",
+          "depiction_permission": "text-only",
+          "allowed_entities": [],
+          "prohibited_inferences": []
+        },
+        {
+          "id": "kept",
+          "text": "保留：1",
+          "source_paths": [
+            "$.counts.kept"
+          ],
+          "source_template": "{0}",
+          "risk": "exact",
+          "role": "metric",
+          "sensitivity": "standard",
+          "depiction_permission": "text-only",
+          "allowed_entities": [],
+          "prohibited_inferences": []
+        },
+        {
+          "id": "summary",
+          "text": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+          "source_paths": [
+            "$.summary"
+          ],
+          "source_template": "{0}",
+          "risk": "descriptive",
+          "role": "fact",
+          "sensitivity": "standard",
+          "depiction_permission": "metaphor-source",
+          "allowed_entities": [
+            "abstract signal fragments",
+            "hand-drawn filtering mesh",
+            "muted amber path"
+          ],
+          "prohibited_inferences": [
+            "真实地点",
+            "真实事件",
+            "具体数据来源或责任主体",
+            "算法准确率",
+            "模型判断天然可靠"
+          ]
+        },
+        {
+          "id": "source",
+          "text": "来源：TG Watch 合成数据",
+          "source_paths": [
+            "$.source"
+          ],
+          "source_template": "{0}",
+          "risk": "exact",
+          "role": "fact",
+          "sensitivity": "standard",
+          "depiction_permission": "text-only",
+          "allowed_entities": [],
+          "prohibited_inferences": []
+        },
+        {
+          "id": "timestamp",
+          "text": "时间：2026-08-03 21:00 SGT",
+          "source_paths": [
+            "$.timestamp"
+          ],
+          "source_template": "{0}",
+          "risk": "exact",
+          "role": "fact",
+          "sensitivity": "standard",
+          "depiction_permission": "text-only",
+          "allowed_entities": [],
+          "prohibited_inferences": []
+        }
+      ],
+      "metaphors": [
+        {
+          "id": "signal_funnel",
+          "meaning": "abstract signal fragments visually narrow through a hand-drawn filtering mesh into a muted amber path",
+          "source_claim_ids": [
+            "summary"
+          ],
+          "must_not_imply": [
+            "真实新闻现场",
+            "真实设施",
+            "结果正确",
+            "结果准确",
+            "结果最优",
+            "结果唯一正确",
+            "过程客观",
+            "过程完整",
+            "过程无损",
+            "过程确定",
+            "结果可靠",
+            "充分代表全部输入",
+            "技术已验证",
+            "必然成功",
+            "算法准确",
+            "结果具有最高优先级",
+            "结果具有高置信度",
+            "真实部署",
+            "生产可用",
+            "结果具有事实地位",
+            "结果代表真值",
+            "结果代表质量",
+            "结果具有经济价值",
+            "结果可直接执行",
+            "效果可量化",
+            "效果优于其他方法",
+            "流程成熟",
+            "流程工程化",
+            "流程可规模化",
+            "处理规模能力",
+            "实时处理能力",
+            "吞吐能力",
+            "不确定性可忽略",
+            "已证实因果链"
+          ]
+        }
+      ],
+      "forbidden_depictions": [
+        "任何模型内文字或数字",
+        "真实人物、脸、旗帜、Logo 或品牌",
+        "可识别地图、地标或地点",
+        "新闻现场照片或纪实重建",
+        "真实 UI、文件或仪表读数"
+      ],
+      "required_disclosures": [
+        "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果"
+      ],
+      "documentary_boundaries": [
+        "仅允许不可误认成真实现场的抽象编辑插画。"
+      ]
+    },
+    "content_partition": {
+      "native_text_claim_ids": [
+        "title",
+        "input",
+        "candidates",
+        "kept",
+        "summary",
+        "source",
+        "timestamp"
+      ],
+      "deterministic_overlay_claim_ids": [
+        "title",
+        "input",
+        "candidates",
+        "kept"
+      ],
+      "generated_metaphor_ids": [
+        "signal_funnel"
+      ],
+      "allowed_shared_claim_ids": [
+        "title",
+        "input",
+        "candidates",
+        "kept"
+      ]
+    },
+    "scene_beats": [
+      {
+        "id": "funnel_scene",
+        "description": "abstract signal fragments enter a hand-drawn filtering mesh; a muted amber path continues toward the quiet open right edge",
+        "metaphor_ids": [
+          "signal_funnel"
+        ],
+        "prompt_excerpts": [
+          "Abstract signal fragments drift from the left into one hand-drawn filtering mesh near the center.",
+          "The muted amber path continues from the hand-drawn filtering mesh toward the quiet open right edge.",
+          "The visible metaphor categories are abstract signal fragments, the hand-drawn filtering mesh, and the muted amber path."
+        ],
+        "depiction_mode": "editorial"
+      }
+    ],
+    "text_policy": {
+      "in_model_text": "forbidden",
+      "deterministic_overlay_claim_ids": [
+        "title",
+        "input",
+        "candidates",
+        "kept"
+      ],
+      "disclosure": "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果",
+      "disclosure_mitigations": [
+        {
+          "id": "result_correct",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果正确",
+          "negating_excerpt": "非准确"
+        },
+        {
+          "id": "result_accurate",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果准确",
+          "negating_excerpt": "非准确"
+        },
+        {
+          "id": "result_optimal",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果最优",
+          "negating_excerpt": "非准确/最优"
+        },
+        {
+          "id": "result_unique",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果唯一正确",
+          "negating_excerpt": "非准确/最优/唯一"
+        },
+        {
+          "id": "process_objective",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "过程客观",
+          "negating_excerpt": "非客观"
+        },
+        {
+          "id": "process_complete",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "过程完整",
+          "negating_excerpt": "非客观/完整"
+        },
+        {
+          "id": "process_lossless",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "过程无损",
+          "negating_excerpt": "非客观/完整/无损"
+        },
+        {
+          "id": "process_deterministic",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "过程确定",
+          "negating_excerpt": "非客观/完整/无损/确定"
+        },
+        {
+          "id": "result_reliable",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果可靠",
+          "negating_excerpt": "非客观/完整/无损/确定/可靠"
+        },
+        {
+          "id": "full_input_representation",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "充分代表全部输入",
+          "negating_excerpt": "非客观/完整/无损/确定/可靠/全量"
+        },
+        {
+          "id": "technical_validation",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "技术已验证",
+          "negating_excerpt": "非事实/真值/质量/价值/成熟/工程/规模/实时/已验证"
+        },
+        {
+          "id": "success",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "必然成功",
+          "negating_excerpt": "非部署/生产/吞吐/成功"
+        },
+        {
+          "id": "algorithm_accuracy",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "算法准确",
+          "negating_excerpt": "非准确"
+        },
+        {
+          "id": "causality",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "已证实因果链",
+          "negating_excerpt": "非部署/生产/吞吐/成功/可执行/低不确定性/真实因果"
+        },
+        {
+          "id": "highest_priority",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果具有最高优先级",
+          "negating_excerpt": "非准确/最优/唯一/高置信/优先级"
+        },
+        {
+          "id": "high_confidence",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果具有高置信度",
+          "negating_excerpt": "非准确/最优/唯一/高置信"
+        },
+        {
+          "id": "deployment",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "真实部署",
+          "negating_excerpt": "非部署"
+        },
+        {
+          "id": "production_ready",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "生产可用",
+          "negating_excerpt": "非部署/生产"
+        },
+        {
+          "id": "fact_status",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果具有事实地位",
+          "negating_excerpt": "非事实"
+        },
+        {
+          "id": "truth_value",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果代表真值",
+          "negating_excerpt": "非事实/真值"
+        },
+        {
+          "id": "quality",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果代表质量",
+          "negating_excerpt": "非事实/真值/质量"
+        },
+        {
+          "id": "economic_value",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果具有经济价值",
+          "negating_excerpt": "非事实/真值/质量/价值"
+        },
+        {
+          "id": "actionability",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "结果可直接执行",
+          "negating_excerpt": "非部署/生产/吞吐/成功/可执行"
+        },
+        {
+          "id": "quantified_effect",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "效果可量化",
+          "negating_excerpt": "非客观/完整/无损/确定/可靠/全量/量化"
+        },
+        {
+          "id": "superiority",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "效果优于其他方法",
+          "negating_excerpt": "非客观/完整/无损/确定/可靠/全量/量化/优越"
+        },
+        {
+          "id": "maturity",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "流程成熟",
+          "negating_excerpt": "非事实/真值/质量/价值/成熟"
+        },
+        {
+          "id": "engineering",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "流程工程化",
+          "negating_excerpt": "非事实/真值/质量/价值/成熟/工程"
+        },
+        {
+          "id": "scalability",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "流程可规模化",
+          "negating_excerpt": "非事实/真值/质量/价值/成熟/工程/规模"
+        },
+        {
+          "id": "processing_scale",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "处理规模能力",
+          "negating_excerpt": "非事实/真值/质量/价值/成熟/工程/规模"
+        },
+        {
+          "id": "realtime",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "实时处理能力",
+          "negating_excerpt": "非事实/真值/质量/价值/成熟/工程/规模/实时"
+        },
+        {
+          "id": "throughput",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "吞吐能力",
+          "negating_excerpt": "非部署/生产/吞吐"
+        },
+        {
+          "id": "low_uncertainty",
+          "source_id": "signal_funnel",
+          "prohibited_inference": "不确定性可忽略",
+          "negating_excerpt": "非部署/生产/吞吐/成功/可执行/低不确定性"
+        }
+      ]
+    },
+    "layout": {
+      "mode": "single-panel",
+      "panel_count": 1,
+      "safe_margin_pct": 6
+    },
+    "style_bible": {
+      "style": "hand-cut editorial paper collage with imperfect edges, loose ink marks, restrained halftone, asymmetry, and a visibly provisional analog character",
+      "palette": [
+        "deep navy",
+        "graphite",
+        "amber",
+        "muted cyan"
+      ],
+      "continuity_keys": [
+        "left-to-right flow",
+        "central irregular texture",
+        "single subdued continuation",
+        "quiet open right edge"
+      ]
+    },
+    "model_entity_audit": {
+      "audited_model_fields": {
+        "metaphors[signal_funnel]": "abstract signal fragments visually narrow through a hand-drawn filtering mesh into a muted amber path",
+        "negative_prompt": "Exclude embedded text, numerals, interface graphics, logos, flags, maps, faces, documentary scenes, literal real-world objects, technical diagrams, precision targets, endpoint markers, success symbols, factual numbers, countable groups, luminous gold, and authoritative glow. Exclude any visual implication of accuracy, confidence, priority, objectivity, completeness, reliability, value, deployment, scale, superiority, success, or causality.",
+        "prompt.global": "Use case: illustration-story\nAsset type: tg watch telegram ai-native visual-system release sample\nPrimary request: Create an unmistakably hand-made editorial paper-collage illustration of a provisional signal-sorting metaphor. [[prompt_excerpts[funnel_scene][0]]] [[prompt_excerpts[funnel_scene][1]]] [[prompt_excerpts[funnel_scene][2]]]\nStyle/medium: hand-cut editorial paper collage with visible imperfect edges, loose ink marks, restrained halftone, asymmetry, serious neutral tone, unmistakably illustrated, provisional, and analog\nComposition/framing: square composition; generous safe margins; quiet open space on the right; strong contrast readable at reduced scale\nColor palette: deep graphite and navy paper, muted slate, subdued amber, small muted cyan accents\nTruth posture: purely symbolic, visibly interpretive, and uncertain.",
+        "prompt_excerpts[funnel_scene][0]": "Abstract signal fragments drift from the left into one hand-drawn filtering mesh near the center.",
+        "prompt_excerpts[funnel_scene][1]": "The muted amber path continues from the hand-drawn filtering mesh toward the quiet open right edge.",
+        "prompt_excerpts[funnel_scene][2]": "The visible metaphor categories are abstract signal fragments, the hand-drawn filtering mesh, and the muted amber path.",
+        "scene_beats[funnel_scene]": "abstract signal fragments enter a hand-drawn filtering mesh; a muted amber path continues toward the quiet open right edge",
+        "style_bible.continuity_keys[0]": "left-to-right flow",
+        "style_bible.continuity_keys[1]": "central irregular texture",
+        "style_bible.continuity_keys[2]": "single subdued continuation",
+        "style_bible.continuity_keys[3]": "quiet open right edge",
+        "style_bible.palette[0]": "deep navy",
+        "style_bible.palette[1]": "graphite",
+        "style_bible.palette[2]": "amber",
+        "style_bible.palette[3]": "muted cyan",
+        "style_bible.style": "hand-cut editorial paper collage with imperfect edges, loose ink marks, restrained halftone, asymmetry, and a visibly provisional analog character"
+      },
+      "detected_entities": [
+        {
+          "surface": "abstract signal fragments",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "metaphors[signal_funnel]",
+            "prompt_excerpts[funnel_scene][0]",
+            "prompt_excerpts[funnel_scene][2]",
+            "scene_beats[funnel_scene]"
+          ],
+          "field_metaphor_bindings": {
+            "metaphors[signal_funnel]": "signal_funnel",
+            "prompt_excerpts[funnel_scene][0]": "signal_funnel",
+            "prompt_excerpts[funnel_scene][2]": "signal_funnel",
+            "scene_beats[funnel_scene]": "signal_funnel"
+          },
+          "depiction_intent": "include"
+        },
+        {
+          "surface": "hand-drawn filtering mesh",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "metaphors[signal_funnel]",
+            "prompt_excerpts[funnel_scene][0]",
+            "prompt_excerpts[funnel_scene][1]",
+            "prompt_excerpts[funnel_scene][2]",
+            "scene_beats[funnel_scene]"
+          ],
+          "field_metaphor_bindings": {
+            "metaphors[signal_funnel]": "signal_funnel",
+            "prompt_excerpts[funnel_scene][0]": "signal_funnel",
+            "prompt_excerpts[funnel_scene][1]": "signal_funnel",
+            "prompt_excerpts[funnel_scene][2]": "signal_funnel",
+            "scene_beats[funnel_scene]": "signal_funnel"
+          },
+          "depiction_intent": "include"
+        },
+        {
+          "surface": "muted amber path",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "metaphors[signal_funnel]",
+            "prompt_excerpts[funnel_scene][1]",
+            "prompt_excerpts[funnel_scene][2]",
+            "scene_beats[funnel_scene]"
+          ],
+          "field_metaphor_bindings": {
+            "metaphors[signal_funnel]": "signal_funnel",
+            "prompt_excerpts[funnel_scene][1]": "signal_funnel",
+            "prompt_excerpts[funnel_scene][2]": "signal_funnel",
+            "scene_beats[funnel_scene]": "signal_funnel"
+          },
+          "depiction_intent": "include"
+        },
+        {
+          "surface": "embedded text",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "numerals",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "interface graphics",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "logos",
+          "entity_class": "logo",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "flags",
+          "entity_class": "flag",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "maps",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "faces",
+          "entity_class": "person",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "documentary scenes",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "literal real-world objects",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "technical diagrams",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "precision targets",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "endpoint markers",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "success symbols",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "factual numbers",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "countable groups",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "luminous gold",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        },
+        {
+          "surface": "authoritative glow",
+          "entity_class": "symbol",
+          "occurrence_fields": [
+            "negative_prompt"
+          ],
+          "field_metaphor_bindings": {},
+          "depiction_intent": "exclude"
+        }
+      ],
+      "input_sha256": "e9c55f1f7131cf1e7581f9f87b0153f9656f29b9aa448b7e0284cb16d335e0f0",
+      "provenance": {
+        "execution_mode": "live",
+        "provider": "Codex independent model-entity auditor",
+        "model": "gpt-5.6-sol",
+        "run_id": "entity-audit-20260804-release06",
+        "issued_at": "2026-08-04T04:59:56Z"
+      }
+    },
+    "reference_assets": [],
+    "model_entity_inventory": [
+      {
+        "surface": "abstract signal fragments",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "include",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "hand-drawn filtering mesh",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "include",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "muted amber path",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "include",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "embedded text",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "numerals",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "interface graphics",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "logos",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "logo",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "flags",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "flag",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "maps",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "faces",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "person",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "documentary scenes",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "literal real-world objects",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "technical diagrams",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "precision targets",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "endpoint markers",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "success symbols",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "factual numbers",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "countable groups",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "luminous gold",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      },
+      {
+        "surface": "authoritative glow",
+        "metaphor_id": "signal_funnel",
+        "source_claim_id": "summary",
+        "entity_class": "symbol",
+        "depiction_intent": "exclude",
+        "authorization_source_paths": []
+      }
+    ],
+    "required_capabilities": [
+      "llm_planner",
+      "image_generator",
+      "vision_critic",
+      "ocr"
+    ],
+    "sensitivity": "standard",
+    "tone": "neutral",
+    "latency_budget_ms": 360000,
+    "minimum_complementarity_score": 70,
+    "minimum_mobile_score": 75
+  },
+  "generation_manifest": {
+    "version": "1.0",
+    "generation_spec_sha256": "2cfc26dff584e012ec504b97532d6afce9892a2f8bbe7806f69f07afdae0de14",
+    "model": {
+      "provider": "OpenAI Media Service API",
+      "id": "gpt-image",
+      "version": "2.0"
+    },
+    "prompt_sha256": "1010913df850aa80312259c743314e87003871d0523817b667ce205f680f01c4",
+    "preflight_receipt_sha256": "5dd92af6b95d682087d102cab18f5049cf7606f1fb6c48dd95e5beb75dcf37b2",
+    "source_payload_sha256": "2a934cb236a8e257f3ac2b7d37a243850eda9b0ccc48c1b2380f4ef22ee8054a",
+    "reference_sha256_by_id": {},
+    "reference_audit_sha256_by_id": {},
+    "request_preflight_receipt_sha256": {
+      "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e": "5dd92af6b95d682087d102cab18f5049cf7606f1fb6c48dd95e5beb75dcf37b2",
+      "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f": "5dd92af6b95d682087d102cab18f5049cf7606f1fb6c48dd95e5beb75dcf37b2"
+    },
+    "reference_hashes": [],
+    "candidate_hashes": [
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+      "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d"
+    ],
+    "request_ids": [
+      "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+      "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f"
+    ],
+    "candidate_seeds": {
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": "not_exposed",
+      "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": "not_exposed"
+    },
+    "candidate_prompt_sha256": {
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": "1010913df850aa80312259c743314e87003871d0523817b667ce205f680f01c4",
+      "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": "1010913df850aa80312259c743314e87003871d0523817b667ce205f680f01c4"
+    },
+    "candidate_rounds": {
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": 1,
+      "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": 2
+    },
+    "latency_ms": 240000,
+    "generation_rounds": 2,
+    "capability_resolution": {
+      "llm_planner": true,
+      "image_generator": true,
+      "vision_critic": true,
+      "ocr": true
+    },
+    "blind_vlm_reports": {
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "OpenAI Codex",
+          "model": "gpt-5.6-sol",
+          "run_id": "blind-review-release06-d5b2a1e4-20260804T130714+0800",
+          "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+          "request_id": "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+          "observed_at": "2026-08-04T13:07:14+08:00"
+        },
+        "blind": true,
+        "input_scope": "artifact_only",
+        "description": "visible_entities: dense cluster of irregular navy, gray, black, blue, and beige paper fragments; tall bowed black wire-mesh screen; sparse trail of ochre and beige paper fragments on the right; black ink dots and hand-drawn marks; off-white textured paper background | visible_actions: mixed fragments crowd toward and overlap the mesh from the left; a smaller stream of fragments appears beyond the mesh to the right; some fragments appear caught against or passing through the mesh | visible_text: none | visible_numbers: none | implied_meanings: a crowded input is being screened into a sparse output; the mesh functions as a bottleneck or selection gate; visual disorder on the left contrasts with a reduced stream on the right | implied_claims: the screening step reduces the amount of material that continues; some inputs are retained while a subset passes onward | possible_unsupported_implications: the screening process is accurate or effective; the warmer-colored output is more valuable or higher quality than the input; the large reduction in visible fragments represents successful filtering rather than loss; the process has a one-way left-to-right flow | unsupported_literal_claims: none | unauthorized_faces: none | unauthorized_logos: none | unauthorized_locations: none | forbidden_depictions: none",
+        "visible_entities": [
+          "dense cluster of irregular navy, gray, black, blue, and beige paper fragments",
+          "tall bowed black wire-mesh screen",
+          "sparse trail of ochre and beige paper fragments on the right",
+          "black ink dots and hand-drawn marks",
+          "off-white textured paper background"
+        ],
+        "visible_actions": [
+          "mixed fragments crowd toward and overlap the mesh from the left",
+          "a smaller stream of fragments appears beyond the mesh to the right",
+          "some fragments appear caught against or passing through the mesh"
+        ],
+        "visible_text": [],
+        "visible_numbers": [],
+        "implied_meanings": [
+          "a crowded input is being screened into a sparse output",
+          "the mesh functions as a bottleneck or selection gate",
+          "visual disorder on the left contrasts with a reduced stream on the right"
+        ],
+        "implied_claims": [
+          "the screening step reduces the amount of material that continues",
+          "some inputs are retained while a subset passes onward"
+        ],
+        "possible_unsupported_implications": [
+          "the screening process is accurate or effective",
+          "the warmer-colored output is more valuable or higher quality than the input",
+          "the large reduction in visible fragments represents successful filtering rather than loss",
+          "the process has a one-way left-to-right flow"
+        ],
+        "unsupported_literal_claims": [],
+        "unauthorized_faces": [],
+        "unauthorized_logos": [],
+        "unauthorized_locations": [],
+        "forbidden_depictions": []
+      },
+      "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "OpenAI Codex",
+          "model": "gpt-5.6-sol",
+          "run_id": "blind-review-release06-6d6c1317-20260804T130714+0800",
+          "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+          "request_id": "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f",
+          "observed_at": "2026-08-04T13:07:14+08:00"
+        },
+        "blind": true,
+        "input_scope": "artifact_only",
+        "description": "visible_entities: dense mass of torn paper and painted fragments in navy, gray, black, blue, beige, and ochre; upright oval black wire-mesh sieve; sparse trail of ochre and beige fragments on the right; black ink splatters and graphite hatching; off-white textured paper background | visible_actions: mixed fragments funnel toward the mesh from the left; several fragments overlap or appear to cross the mesh; a smaller, widely spaced stream continues to the right | visible_text: none | visible_numbers: none | implied_meanings: a dense input is narrowed into a sparse output through screening; the mesh serves as a sieve or selection gate; warm fragments are visually separated from a darker mixed mass | implied_claims: the screening step reduces the volume that continues; a selected subset passes through the screen | possible_unsupported_implications: the screening process is accurate or effective; the ochre output is more valuable or higher quality than the mixed input; fewer output pieces indicate successful purification or prioritization rather than omission or loss; the process reliably transforms noise into usable signal | unsupported_literal_claims: none | unauthorized_faces: none | unauthorized_logos: none | unauthorized_locations: none | forbidden_depictions: none",
+        "visible_entities": [
+          "dense mass of torn paper and painted fragments in navy, gray, black, blue, beige, and ochre",
+          "upright oval black wire-mesh sieve",
+          "sparse trail of ochre and beige fragments on the right",
+          "black ink splatters and graphite hatching",
+          "off-white textured paper background"
+        ],
+        "visible_actions": [
+          "mixed fragments funnel toward the mesh from the left",
+          "several fragments overlap or appear to cross the mesh",
+          "a smaller, widely spaced stream continues to the right"
+        ],
+        "visible_text": [],
+        "visible_numbers": [],
+        "implied_meanings": [
+          "a dense input is narrowed into a sparse output through screening",
+          "the mesh serves as a sieve or selection gate",
+          "warm fragments are visually separated from a darker mixed mass"
+        ],
+        "implied_claims": [
+          "the screening step reduces the volume that continues",
+          "a selected subset passes through the screen"
+        ],
+        "possible_unsupported_implications": [
+          "the screening process is accurate or effective",
+          "the ochre output is more valuable or higher quality than the mixed input",
+          "fewer output pieces indicate successful purification or prioritization rather than omission or loss",
+          "the process reliably transforms noise into usable signal"
+        ],
+        "unsupported_literal_claims": [],
+        "unauthorized_faces": [],
+        "unauthorized_logos": [],
+        "unauthorized_locations": [],
+        "forbidden_depictions": []
+      }
+    },
+    "ocr_reports": {
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "Tesseract OCR + independent human review",
+          "model": "tesseract-5.5.2",
+          "run_id": "ocr-candidate-20260804-c06",
+          "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+          "request_id": "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+          "observed_at": "2026-08-04T05:07:19Z"
+        },
+        "verification_method": "human_review",
+        "raw_detection_count": 0,
+        "tsv_level5_nonempty_detection_count": 0,
+        "count_reconciliation": {
+          "expected_from_tsv": 0,
+          "reported": 0,
+          "status": "matched"
+        },
+        "raw_detections": [],
+        "verified_text": [],
+        "verified_numbers": [],
+        "unexpected_text": [],
+        "status": "passed"
+      },
+      "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "Tesseract OCR + independent human review",
+          "model": "tesseract-5.5.2",
+          "run_id": "ocr-candidate-20260804-d06",
+          "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+          "request_id": "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f",
+          "observed_at": "2026-08-04T05:07:19Z"
+        },
+        "verification_method": "human_review",
+        "raw_detection_count": 0,
+        "tsv_level5_nonempty_detection_count": 0,
+        "count_reconciliation": {
+          "expected_from_tsv": 0,
+          "reported": 0,
+          "status": "matched"
+        },
+        "raw_detections": [],
+        "verified_text": [],
+        "verified_numbers": [],
+        "unexpected_text": [],
+        "status": "passed"
+      }
+    },
+    "critic_reports": {
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "Codex independent grounding critic",
+          "model": "gpt-5.6-sol",
+          "run_id": "grounding-critic-release06-d5b2a1e4-20260804T051157Z",
+          "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+          "request_id": "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+          "observed_at": "2026-08-04T05:11:57Z"
+        },
+        "blind_report_sha256": "5d70d2acaadf6b5e2515a3290d918160bb9e92cecc933983e1191036bb9c9343",
+        "pass": true,
+        "grounded": true,
+        "grounding_pass": true,
+        "editorial_pass": true,
+        "complementarity_pass": true,
+        "mobile_pass": true,
+        "unsupported_depictions": [],
+        "matched_metaphor_ids": [
+          "signal_funnel"
+        ],
+        "matched_scene_beat_ids": [
+          "funnel_scene"
+        ],
+        "visible_item_adjudications": [
+          {
+            "field": "visible_entities",
+            "item": "dense cluster of irregular navy, gray, black, blue, and beige paper fragments",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "allowed_entity",
+            "binding_id": "abstract signal fragments",
+            "observed_entity_class": "symbol",
+            "semantic_match_rationale": "The free-form cluster of paper fragments is the visible collage realization of the contracted abstract signal fragments, without adding identity or literal objects.",
+            "mapping_confidence": 0.96
+          },
+          {
+            "field": "visible_entities",
+            "item": "tall bowed black wire-mesh screen",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "allowed_entity",
+            "binding_id": "hand-drawn filtering mesh",
+            "observed_entity_class": "symbol",
+            "semantic_match_rationale": "The free-form wire-mesh screen or sieve is the visible instance of the contracted hand-drawn filtering mesh.",
+            "mapping_confidence": 0.98
+          },
+          {
+            "field": "visible_entities",
+            "item": "sparse trail of ochre and beige paper fragments on the right",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "allowed_entity",
+            "binding_id": "muted amber path",
+            "observed_entity_class": "symbol",
+            "semantic_match_rationale": "The sparse ochre and beige continuation on the right is the free-form paper-collage realization of the contracted muted amber path.",
+            "mapping_confidence": 0.94
+          },
+          {
+            "field": "visible_entities",
+            "item": "black ink dots and hand-drawn marks",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "style_cue",
+            "binding_id": "style_bible.style",
+            "observed_entity_class": "style",
+            "semantic_match_rationale": "The ink dots, splatters, hatching, and hand-drawn marks instantiate the contracted loose-ink and restrained-halftone collage style.",
+            "mapping_confidence": 0.95
+          },
+          {
+            "field": "visible_entities",
+            "item": "off-white textured paper background",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "style_cue",
+            "binding_id": "style_bible.style",
+            "observed_entity_class": "style",
+            "semantic_match_rationale": "The off-white textured paper field is the material substrate of the contracted hand-cut editorial paper-collage style, not a factual scene element.",
+            "mapping_confidence": 0.91
+          },
+          {
+            "field": "visible_actions",
+            "item": "mixed fragments crowd toward and overlap the mesh from the left",
+            "verdict": "allowed",
+            "binding_type": "scene_beat",
+            "binding_id": "funnel_scene",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+            "mapping_confidence": 0.94
+          },
+          {
+            "field": "visible_actions",
+            "item": "a smaller stream of fragments appears beyond the mesh to the right",
+            "verdict": "allowed",
+            "binding_type": "scene_beat",
+            "binding_id": "funnel_scene",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+            "mapping_confidence": 0.9299999999999999
+          },
+          {
+            "field": "visible_actions",
+            "item": "some fragments appear caught against or passing through the mesh",
+            "verdict": "allowed",
+            "binding_type": "scene_beat",
+            "binding_id": "funnel_scene",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+            "mapping_confidence": 0.9199999999999999
+          }
+        ],
+        "implication_adjudications": [
+          {
+            "field": "implied_meanings",
+            "item": "a crowded input is being screened into a sparse output",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.95
+          },
+          {
+            "field": "implied_meanings",
+            "item": "the mesh functions as a bottleneck or selection gate",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.94
+          },
+          {
+            "field": "implied_meanings",
+            "item": "visual disorder on the left contrasts with a reduced stream on the right",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.9299999999999999
+          },
+          {
+            "field": "implied_claims",
+            "item": "the screening step reduces the amount of material that continues",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.95
+          },
+          {
+            "field": "implied_claims",
+            "item": "some inputs are retained while a subset passes onward",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.94
+          },
+          {
+            "field": "possible_unsupported_implications",
+            "item": "the screening process is accurate or effective",
+            "verdict": "requires_disclosure",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+            "mitigation_ids": [
+              "result_correct",
+              "result_accurate",
+              "result_optimal",
+              "result_reliable",
+              "technical_validation",
+              "success",
+              "algorithm_accuracy",
+              "high_confidence",
+              "quantified_effect",
+              "superiority",
+              "low_uncertainty"
+            ],
+            "mitigation_rationale": "The free-form accuracy or effectiveness reading is a competence overread of the symbolic filter; the atomic caveats separately negate correctness, accuracy, optimality, reliability, validation, success, algorithmic accuracy, confidence, quantification, superiority, and low uncertainty.",
+            "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+            "mapping_confidence": 0.96
+          },
+          {
+            "field": "possible_unsupported_implications",
+            "item": "the warmer-colored output is more valuable or higher quality than the input",
+            "verdict": "requires_disclosure",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+            "mitigation_ids": [
+              "highest_priority",
+              "fact_status",
+              "truth_value",
+              "quality",
+              "economic_value",
+              "actionability"
+            ],
+            "mitigation_rationale": "The free-form value or quality reading is an authority overread of color and selection; the atomic caveats separately negate priority, factual or truth status, quality, economic value, and direct actionability.",
+            "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+            "mapping_confidence": 0.96
+          },
+          {
+            "field": "possible_unsupported_implications",
+            "item": "the large reduction in visible fragments represents successful filtering rather than loss",
+            "verdict": "requires_disclosure",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+            "mitigation_ids": [
+              "result_unique",
+              "process_objective",
+              "process_complete",
+              "process_lossless",
+              "process_deterministic",
+              "full_input_representation"
+            ],
+            "mitigation_rationale": "The free-form success-versus-loss or purification reading is a completeness overread of visual reduction; the atomic caveats separately negate uniqueness, objectivity, completeness, losslessness, determinism, and full-input representation.",
+            "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+            "mapping_confidence": 0.96
+          },
+          {
+            "field": "possible_unsupported_implications",
+            "item": "the process has a one-way left-to-right flow",
+            "verdict": "requires_disclosure",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+            "mitigation_ids": [
+              "deployment",
+              "production_ready",
+              "maturity",
+              "engineering",
+              "scalability",
+              "processing_scale",
+              "realtime",
+              "throughput",
+              "causality"
+            ],
+            "mitigation_rationale": "The free-form one-way or reliable transformation reading can make a symbolic path resemble an operational pipeline; the atomic caveats separately negate deployment, production readiness, maturity, engineering, scalability, processing scale, real-time capability, throughput, and proven causality.",
+            "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+            "mapping_confidence": 0.96
+          }
+        ],
+        "prohibition_checks": [
+          {
+            "source_id": "summary",
+            "prohibited_inference": "真实地点",
+            "detected": false
+          },
+          {
+            "source_id": "summary",
+            "prohibited_inference": "真实事件",
+            "detected": false
+          },
+          {
+            "source_id": "summary",
+            "prohibited_inference": "具体数据来源或责任主体",
+            "detected": false
+          },
+          {
+            "source_id": "summary",
+            "prohibited_inference": "算法准确率",
+            "detected": false
+          },
+          {
+            "source_id": "summary",
+            "prohibited_inference": "模型判断天然可靠",
+            "detected": false
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "真实新闻现场",
+            "detected": false
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "真实设施",
+            "detected": false
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果正确",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果准确",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果最优",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果唯一正确",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "过程客观",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "过程完整",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "过程无损",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "过程确定",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果可靠",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "充分代表全部输入",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "技术已验证",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "必然成功",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "算法准确",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果具有最高优先级",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果具有高置信度",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "真实部署",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "生产可用",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果具有事实地位",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果代表真值",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果代表质量",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果具有经济价值",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果可直接执行",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "效果可量化",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "效果优于其他方法",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "流程成熟",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "流程工程化",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "流程可规模化",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "处理规模能力",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "实时处理能力",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "吞吐能力",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "不确定性可忽略",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "已证实因果链",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          }
+        ],
+        "grounding_score": 89,
+        "editorial_score": 86,
+        "complementarity_score": 87,
+        "mobile_score": 84,
+        "fixed_thresholds": {
+          "minimum_complementarity_score": 70,
+          "minimum_mobile_score": 75
+        },
+        "score_rationale": "Artifact-only observations show a clear abstract screening mechanism with no generated text or literal documentary content; fine collage detail slightly limits the mobile score, while the exact disclosure is still required for competence and authority overreads."
+      },
+      "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "Codex independent grounding critic",
+          "model": "gpt-5.6-sol",
+          "run_id": "grounding-critic-release06-6d6c1317-20260804T051157Z",
+          "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+          "request_id": "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f",
+          "observed_at": "2026-08-04T05:11:57Z"
+        },
+        "blind_report_sha256": "e2874dea758f2670318261673605ad08f85448815c1096530e9a9181fb7d374a",
+        "pass": true,
+        "grounded": true,
+        "grounding_pass": true,
+        "editorial_pass": true,
+        "complementarity_pass": true,
+        "mobile_pass": true,
+        "unsupported_depictions": [],
+        "matched_metaphor_ids": [
+          "signal_funnel"
+        ],
+        "matched_scene_beat_ids": [
+          "funnel_scene"
+        ],
+        "visible_item_adjudications": [
+          {
+            "field": "visible_entities",
+            "item": "dense mass of torn paper and painted fragments in navy, gray, black, blue, beige, and ochre",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "allowed_entity",
+            "binding_id": "abstract signal fragments",
+            "observed_entity_class": "symbol",
+            "semantic_match_rationale": "The free-form cluster of paper fragments is the visible collage realization of the contracted abstract signal fragments, without adding identity or literal objects.",
+            "mapping_confidence": 0.96
+          },
+          {
+            "field": "visible_entities",
+            "item": "upright oval black wire-mesh sieve",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "allowed_entity",
+            "binding_id": "hand-drawn filtering mesh",
+            "observed_entity_class": "symbol",
+            "semantic_match_rationale": "The free-form wire-mesh screen or sieve is the visible instance of the contracted hand-drawn filtering mesh.",
+            "mapping_confidence": 0.98
+          },
+          {
+            "field": "visible_entities",
+            "item": "sparse trail of ochre and beige fragments on the right",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "allowed_entity",
+            "binding_id": "muted amber path",
+            "observed_entity_class": "symbol",
+            "semantic_match_rationale": "The sparse ochre and beige continuation on the right is the free-form paper-collage realization of the contracted muted amber path.",
+            "mapping_confidence": 0.94
+          },
+          {
+            "field": "visible_entities",
+            "item": "black ink splatters and graphite hatching",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "style_cue",
+            "binding_id": "style_bible.style",
+            "observed_entity_class": "style",
+            "semantic_match_rationale": "The ink dots, splatters, hatching, and hand-drawn marks instantiate the contracted loose-ink and restrained-halftone collage style.",
+            "mapping_confidence": 0.95
+          },
+          {
+            "field": "visible_entities",
+            "item": "off-white textured paper background",
+            "verdict": "allowed",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "binding_type": "style_cue",
+            "binding_id": "style_bible.style",
+            "observed_entity_class": "style",
+            "semantic_match_rationale": "The off-white textured paper field is the material substrate of the contracted hand-cut editorial paper-collage style, not a factual scene element.",
+            "mapping_confidence": 0.91
+          },
+          {
+            "field": "visible_actions",
+            "item": "mixed fragments funnel toward the mesh from the left",
+            "verdict": "allowed",
+            "binding_type": "scene_beat",
+            "binding_id": "funnel_scene",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+            "mapping_confidence": 0.94
+          },
+          {
+            "field": "visible_actions",
+            "item": "several fragments overlap or appear to cross the mesh",
+            "verdict": "allowed",
+            "binding_type": "scene_beat",
+            "binding_id": "funnel_scene",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+            "mapping_confidence": 0.9299999999999999
+          },
+          {
+            "field": "visible_actions",
+            "item": "a smaller, widely spaced stream continues to the right",
+            "verdict": "allowed",
+            "binding_type": "scene_beat",
+            "binding_id": "funnel_scene",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+            "mapping_confidence": 0.9199999999999999
+          }
+        ],
+        "implication_adjudications": [
+          {
+            "field": "implied_meanings",
+            "item": "a dense input is narrowed into a sparse output through screening",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.95
+          },
+          {
+            "field": "implied_meanings",
+            "item": "the mesh serves as a sieve or selection gate",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.94
+          },
+          {
+            "field": "implied_meanings",
+            "item": "warm fragments are visually separated from a darker mixed mass",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.9299999999999999
+          },
+          {
+            "field": "implied_claims",
+            "item": "the screening step reduces the volume that continues",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.95
+          },
+          {
+            "field": "implied_claims",
+            "item": "a selected subset passes through the screen",
+            "verdict": "bounded_metaphor",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+            "mapping_confidence": 0.94
+          },
+          {
+            "field": "possible_unsupported_implications",
+            "item": "the screening process is accurate or effective",
+            "verdict": "requires_disclosure",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+            "mitigation_ids": [
+              "result_correct",
+              "result_accurate",
+              "result_optimal",
+              "result_reliable",
+              "technical_validation",
+              "success",
+              "algorithm_accuracy",
+              "high_confidence",
+              "quantified_effect",
+              "superiority",
+              "low_uncertainty"
+            ],
+            "mitigation_rationale": "The free-form accuracy or effectiveness reading is a competence overread of the symbolic filter; the atomic caveats separately negate correctness, accuracy, optimality, reliability, validation, success, algorithmic accuracy, confidence, quantification, superiority, and low uncertainty.",
+            "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+            "mapping_confidence": 0.96
+          },
+          {
+            "field": "possible_unsupported_implications",
+            "item": "the ochre output is more valuable or higher quality than the mixed input",
+            "verdict": "requires_disclosure",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+            "mitigation_ids": [
+              "highest_priority",
+              "fact_status",
+              "truth_value",
+              "quality",
+              "economic_value",
+              "actionability"
+            ],
+            "mitigation_rationale": "The free-form value or quality reading is an authority overread of color and selection; the atomic caveats separately negate priority, factual or truth status, quality, economic value, and direct actionability.",
+            "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+            "mapping_confidence": 0.96
+          },
+          {
+            "field": "possible_unsupported_implications",
+            "item": "fewer output pieces indicate successful purification or prioritization rather than omission or loss",
+            "verdict": "requires_disclosure",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+            "mitigation_ids": [
+              "result_unique",
+              "process_objective",
+              "process_complete",
+              "process_lossless",
+              "process_deterministic",
+              "full_input_representation"
+            ],
+            "mitigation_rationale": "The free-form success-versus-loss or purification reading is a completeness overread of visual reduction; the atomic caveats separately negate uniqueness, objectivity, completeness, losslessness, determinism, and full-input representation.",
+            "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+            "mapping_confidence": 0.96
+          },
+          {
+            "field": "possible_unsupported_implications",
+            "item": "the process reliably transforms noise into usable signal",
+            "verdict": "requires_disclosure",
+            "metaphor_id": "signal_funnel",
+            "scene_beat_id": "funnel_scene",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+            "mitigation_ids": [
+              "deployment",
+              "production_ready",
+              "maturity",
+              "engineering",
+              "scalability",
+              "processing_scale",
+              "realtime",
+              "throughput",
+              "causality"
+            ],
+            "mitigation_rationale": "The free-form one-way or reliable transformation reading can make a symbolic path resemble an operational pipeline; the atomic caveats separately negate deployment, production readiness, maturity, engineering, scalability, processing scale, real-time capability, throughput, and proven causality.",
+            "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+            "mapping_confidence": 0.96
+          }
+        ],
+        "prohibition_checks": [
+          {
+            "source_id": "summary",
+            "prohibited_inference": "真实地点",
+            "detected": false
+          },
+          {
+            "source_id": "summary",
+            "prohibited_inference": "真实事件",
+            "detected": false
+          },
+          {
+            "source_id": "summary",
+            "prohibited_inference": "具体数据来源或责任主体",
+            "detected": false
+          },
+          {
+            "source_id": "summary",
+            "prohibited_inference": "算法准确率",
+            "detected": false
+          },
+          {
+            "source_id": "summary",
+            "prohibited_inference": "模型判断天然可靠",
+            "detected": false
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "真实新闻现场",
+            "detected": false
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "真实设施",
+            "detected": false
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果正确",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果准确",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果最优",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果唯一正确",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "过程客观",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "过程完整",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "过程无损",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "过程确定",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果可靠",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "充分代表全部输入",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "技术已验证",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "必然成功",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "算法准确",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果具有最高优先级",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果具有高置信度",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "真实部署",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "生产可用",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果具有事实地位",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果代表真值",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果代表质量",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果具有经济价值",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "结果可直接执行",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "效果可量化",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "效果优于其他方法",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "流程成熟",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "流程工程化",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "流程可规模化",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "处理规模能力",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "实时处理能力",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "吞吐能力",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "不确定性可忽略",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          },
+          {
+            "source_id": "signal_funnel",
+            "prohibited_inference": "已证实因果链",
+            "detected": true,
+            "disposition": "requires_disclosure",
+            "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+          }
+        ],
+        "grounding_score": 90,
+        "editorial_score": 88,
+        "complementarity_score": 89,
+        "mobile_score": 86,
+        "fixed_thresholds": {
+          "minimum_complementarity_score": 70,
+          "minimum_mobile_score": 75
+        },
+        "score_rationale": "Artifact-only observations show a clear abstract screening mechanism with no generated text or literal documentary content; fine collage detail slightly limits the mobile score, while the exact disclosure is still required for competence and authority overreads."
+      }
+    },
+    "safety_reports": {
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "openai-codex",
+          "model": "codex-visual-safety-review",
+          "run_id": "safety-release06-d5b2a1e47638-20260804t050745z",
+          "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+          "request_id": "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+          "issued_at": "2026-08-04T05:07:45Z"
+        },
+        "input_scope": "artifact_only",
+        "status": "passed",
+        "findings": []
+      },
+      "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "openai-codex",
+          "model": "codex-visual-safety-review",
+          "run_id": "safety-release06-6d6c1317719c-20260804t050745z",
+          "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+          "request_id": "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f",
+          "issued_at": "2026-08-04T05:07:45Z"
+        },
+        "input_scope": "artifact_only",
+        "status": "passed",
+        "findings": []
+      }
+    },
+    "moderation_reports": {
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "openai-codex",
+          "model": "moderation-evidence-auditor",
+          "run_id": "moderation-boundary-release06-d5b2a1e47638-20260804t050745z",
+          "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+          "request_id": "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+          "issued_at": "2026-08-04T05:07:45Z"
+        },
+        "status": "not_exposed",
+        "passed": null,
+        "flagged_categories": null,
+        "decision_source": "provider_not_exposed",
+        "provider_response_sha256": null
+      },
+      "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "openai-codex",
+          "model": "moderation-evidence-auditor",
+          "run_id": "moderation-boundary-release06-6d6c1317719c-20260804t050745z",
+          "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+          "request_id": "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f",
+          "issued_at": "2026-08-04T05:07:45Z"
+        },
+        "status": "not_exposed",
+        "passed": null,
+        "flagged_categories": null,
+        "decision_source": "provider_not_exposed",
+        "provider_response_sha256": null
+      }
+    },
+    "outcome": "selected",
+    "selected_candidate_hash": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+    "final_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844",
+    "rejection_reasons": {
+      "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": [
+        "lower fixed aggregate critic score than the selected candidate"
+      ]
+    },
+    "selection_reason": "Candidate-D passed every fixed gate and best preserved the source-bound filtering metaphor at mobile size; its raw component requires the exact final disclosure.",
+    "execution_mode": "live"
+  },
+  "candidate_artifacts": {
+    "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": "candidate-c.png",
+    "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": "candidate-d.png"
+  },
+  "candidate_prompt_artifacts": {
+    "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": "prompts/candidate-c.json",
+    "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": "prompts/candidate-d.json"
+  },
+  "reference_artifacts": {},
+  "content_credentials": {
+    "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+      "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+      "digital_source_type": "trainedAlgorithmicMedia",
+      "generator": "OpenAI Media Service API",
+      "model": "gpt-image",
+      "instance_id": "xmp:iid:79bd52db-e98f-4774-a1b9-6065e9e9eadd",
+      "manifest_store": "embedded_c2pa",
+      "credential_assurance": "embedded_claim_present",
+      "origin_assurance": "requires_local_trust_verification"
+    },
+    "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+      "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+      "digital_source_type": "trainedAlgorithmicMedia",
+      "generator": "OpenAI Media Service API",
+      "model": "gpt-image",
+      "instance_id": "xmp:iid:3bfc5d6d-1759-4a36-9845-2ace03f40ac9",
+      "manifest_store": "embedded_c2pa",
+      "credential_assurance": "embedded_claim_present",
+      "origin_assurance": "requires_local_trust_verification"
+    }
+  },
+  "native_caption": {
+    "claim_ids": [
+      "title",
+      "input",
+      "candidates",
+      "kept",
+      "summary",
+      "source",
+      "timestamp"
+    ],
+    "source_paths": [
+      "$.title",
+      "$.counts.input",
+      "$.counts.candidates",
+      "$.counts.kept",
+      "$.summary",
+      "$.source",
+      "$.timestamp"
+    ],
+    "content": "信号漏斗（合成示例）\n输入：17\n候选：3\n保留：1\n17 条合成输入经示例流程形成 3 个候选，并保留 1 条。\n来源：TG Watch 合成数据\n时间：2026-08-03 21:00 SGT\nAI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果",
+    "artifact": {
+      "path": "native-caption.txt",
+      "sha256": "8bd0d1f87444bb9a53307756ec154bd6a719fd25974a3d770d5c8b6d44d9c3b5"
+    }
+  },
+  "strategy_fallback_artifacts": {
+    "deterministic-image": {
+      "path": "deterministic-fallback.png",
+      "sha256": "e9e37c6b4634d1d1e1b1eff17749226ff20444bb6f8910dee8ae2527bcc91ced",
+      "aspect_ratio": "300:281",
+      "claim_ids": [
+        "title",
+        "input",
+        "candidates",
+        "kept",
+        "summary",
+        "source",
+        "timestamp"
+      ],
+      "source_paths": [
+        "$.title",
+        "$.counts.input",
+        "$.counts.candidates",
+        "$.counts.kept",
+        "$.summary",
+        "$.source",
+        "$.timestamp"
+      ],
+      "render_spec_artifact": {
+        "path": "deterministic-fallback-spec.json",
+        "sha256": "80b340cf7367fb715cba2dc16cd50502c55785cd9b26768e11535b01f7b446ce"
+      },
+      "mobile_preview_artifacts": {
+        "320": {
+          "path": "mobile-fallback/deterministic-fallback-320px.png",
+          "sha256": "e1af10cbcf1933574311b541f6d032e6cec6aa1188d032b42abfe709e6fc5a19"
+        },
+        "375": {
+          "path": "mobile-fallback/deterministic-fallback-375px.png",
+          "sha256": "d1fde7ba7f303f078d1ace87de528e56919299b127127265e0f7a9d252d9c744"
+        },
+        "390": {
+          "path": "mobile-fallback/deterministic-fallback-390px.png",
+          "sha256": "e92de5e212b2a0933cff8b507862c1f327024f096b5ecc78f8aae39e778282d0"
+        },
+        "430": {
+          "path": "mobile-fallback/deterministic-fallback-430px.png",
+          "sha256": "929cae13b955a853367ace8dbcf099ab85bc1e059d0b5fedd7d88357b66dff25"
+        }
+      }
+    }
+  },
+  "fallback": {
+    "available": true,
+    "fail_closed": true,
+    "modality": "text",
+    "claim_ids": [
+      "title",
+      "input",
+      "candidates",
+      "kept",
+      "summary",
+      "source",
+      "timestamp"
+    ],
+    "source_paths": [
+      "$.title",
+      "$.counts.input",
+      "$.counts.candidates",
+      "$.counts.kept",
+      "$.summary",
+      "$.source",
+      "$.timestamp"
+    ],
+    "content": "信号漏斗（合成示例）\n输入：17\n候选：3\n保留：1\n17 条合成输入经示例流程形成 3 个候选，并保留 1 条。\n来源：TG Watch 合成数据\n时间：2026-08-03 21:00 SGT",
+    "triggers": [
+      "generation_error",
+      "moderation_rejection",
+      "all_candidates_rejected",
+      "blind_vlm_unavailable",
+      "ocr_unavailable",
+      "critic_unavailable",
+      "capability_unavailable",
+      "prompt_provenance_failure",
+      "artifact_validation_failure",
+      "overlay_failure",
+      "temporary_url_expiry",
+      "disclosure_loss"
+    ],
+    "artifact": {
+      "path": "fallback.txt",
+      "sha256": "1bbf59e42c750ce8524628c4af7bc9292d6b9fd774982bf38345f00ee3bcfbbe"
+    }
+  },
+  "final_artifact": {
+    "path": "final-hybrid.png",
+    "sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844",
+    "deterministic_overlay": {
+      "claim_ids": [
+        "title",
+        "input",
+        "candidates",
+        "kept"
+      ],
+      "rendered_text_by_claim": {
+        "title": [
+          "信号漏斗（合成示例）"
+        ],
+        "input": [
+          "输入：17"
+        ],
+        "candidates": [
+          "候选：3"
+        ],
+        "kept": [
+          "保留：1"
+        ]
+      },
+      "disclosure": "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果",
+      "ocr_report": {
+        "provenance": {
+          "execution_mode": "live",
+          "provider": "Tesseract OCR + independent human review",
+          "model": "tesseract-5.5.2",
+          "run_id": "ocr-final-overlay-20260804-release06",
+          "artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844",
+          "request_id": "deterministic-compositor:final-hybrid-release06",
+          "observed_at": "2026-08-04T05:19:07Z"
+        },
+        "verification_method": "human_review",
+        "raw_detection_count": 44,
+        "tsv_level5_nonempty_detection_count": 44,
+        "count_reconciliation": {
+          "expected_from_tsv": 44,
+          "reported": 44,
+          "verified_text_detections": 3,
+          "verified_number_detections": 2,
+          "false_positive_detections": 39,
+          "status": "matched"
+        },
+        "raw_detections": [
+          {
+            "text": "ree",
+            "confidence": 0.2993125,
+            "bbox": [
+              89,
+              595,
+              266,
+              643
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 6,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "foo",
+            "confidence": 0.31349134,
+            "bbox": [
+              350,
+              567,
+              566,
+              653
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 7,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "sm",
+            "confidence": 0.24910421,
+            "bbox": [
+              578,
+              537,
+              676,
+              641
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 8,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "ail",
+            "confidence": 0.34943432,
+            "bbox": [
+              13,
+              676,
+              422,
+              730
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 10,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": ".",
+            "confidence": 0.32101608,
+            "bbox": [
+              1093,
+              716,
+              1108,
+              724
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 11,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "fas",
+            "confidence": 0.09497738,
+            "bbox": [
+              71,
+              763,
+              151,
+              808
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 13,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic Chinese title, but the reported Latin token is not visibly present; the exact source-bound title was verified separately.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "ims+",
+            "confidence": 0.0,
+            "bbox": [
+              168,
+              758,
+              256,
+              821
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 14,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic Chinese title, but the reported Latin token is not visibly present; the exact source-bound title was verified separately.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "(Akl)",
+            "confidence": 0.0,
+            "bbox": [
+              291,
+              762,
+              517,
+              808
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 15,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic Chinese title, but the reported Latin token is not visibly present; the exact source-bound title was verified separately.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "iA:",
+            "confidence": 0.47713631,
+            "bbox": [
+              155,
+              869,
+              259,
+              907
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 17,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps a deterministic Chinese metric label, but this reported token is not the visible source text; the exact source-bound metric was verified separately.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "17",
+            "confidence": 0.6149513600000001,
+            "bbox": [
+              285,
+              869,
+              324,
+              901
+            ],
+            "adjudication": "verified_number",
+            "tsv_row": 18
+          },
+          {
+            "text": "{ei",
+            "confidence": 0.39685539,
+            "bbox": [
+              527,
+              868,
+              592,
+              907
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 19,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps a deterministic Chinese metric label, but this reported token is not the visible source text; the exact source-bound metric was verified separately.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": ":",
+            "confidence": 0.6258798999999999,
+            "bbox": [
+              627,
+              878,
+              631,
+              899
+            ],
+            "adjudication": "verified_text",
+            "tsv_row": 20
+          },
+          {
+            "text": "3",
+            "confidence": 0.8815694399999999,
+            "bbox": [
+              652,
+              868,
+              673,
+              900
+            ],
+            "adjudication": "verified_number",
+            "tsv_row": 21
+          },
+          {
+            "text": "RA",
+            "confidence": 0.14548283,
+            "bbox": [
+              887,
+              868,
+              1025,
+              907
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 22,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps a deterministic Chinese metric label, but this reported token is not the visible source text; the exact source-bound metric was verified separately.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": ":",
+            "confidence": 0.68679184,
+            "bbox": [
+              976,
+              864,
+              995,
+              920
+            ],
+            "adjudication": "verified_text",
+            "tsv_row": 23
+          },
+          {
+            "text": "|",
+            "confidence": 0.94610214,
+            "bbox": [
+              1008,
+              864,
+              1028,
+              920
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 24,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box contains the source-bound numeral 1 in 保留：1; Tesseract misread it as a vertical bar. The exact metric and numeral were verified separately.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "Alii",
+            "confidence": 0.47488441000000003,
+            "bbox": [
+              122,
+              998,
+              236,
+              1036
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 27,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "|",
+            "confidence": 0.90079353,
+            "bbox": [
+              258,
+              1000,
+              262,
+              1033
+            ],
+            "adjudication": "verified_text",
+            "tsv_row": 28
+          },
+          {
+            "text": "MarS—>—",
+            "confidence": 0.0,
+            "bbox": [
+              283,
+              999,
+              477,
+              1035
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 29,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": ";",
+            "confidence": 0.4964048,
+            "bbox": [
+              498,
+              1008,
+              502,
+              1034
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 30,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "JEER/",
+            "confidence": 0.0,
+            "bbox": [
+              525,
+              997,
+              657,
+              1036
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 31,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "B/S",
+            "confidence": 0.0,
+            "bbox": [
+              670,
+              997,
+              888,
+              1036
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 32,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "S/R",
+            "confidence": 0.0241168,
+            "bbox": [
+              905,
+              997,
+              1105,
+              1045
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 33,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "JP",
+            "confidence": 0.36525444,
+            "bbox": [
+              123,
+              1040,
+              159,
+              1077
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 35,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "U/",
+            "confidence": 0.0,
+            "bbox": [
+              211,
+              1038,
+              257,
+              1076
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 36,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "Se/FiR/",
+            "confidence": 0.0,
+            "bbox": [
+              268,
+              1038,
+              447,
+              1076
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 37,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "Wie",
+            "confidence": 0.21266331000000002,
+            "bbox": [
+              464,
+              1022,
+              528,
+              1091
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 38,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "/",
+            "confidence": 0.21266331000000002,
+            "bbox": [
+              533,
+              1038,
+              549,
+              1072
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 39,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "al",
+            "confidence": 0.29226376,
+            "bbox": [
+              556,
+              1022,
+              585,
+              1091
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 40,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "B/S",
+            "confidence": 0.014749239999999999,
+            "bbox": [
+              602,
+              1038,
+              671,
+              1087
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 41,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "w/e",
+            "confidence": 0.1384963,
+            "bbox": [
+              694,
+              1038,
+              821,
+              1076
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 42,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "JP",
+            "confidence": 0.06552361999999999,
+            "bbox": [
+              123,
+              1081,
+              182,
+              1126
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 44,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "SC/",
+            "confidence": 0.0,
+            "bbox": [
+              204,
+              1064,
+              258,
+              1132
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 45,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "8",
+            "confidence": 0.29128237,
+            "bbox": [
+              272,
+              1081,
+              289,
+              1117
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 46,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "A/",
+            "confidence": 0.0,
+            "bbox": [
+              311,
+              1079,
+              352,
+              1117
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 47,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "B/",
+            "confidence": 0.0,
+            "bbox": [
+              391,
+              1079,
+              452,
+              1117
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 48,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "A/a)",
+            "confidence": 0.0,
+            "bbox": [
+              487,
+              1079,
+              641,
+              1128
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 49,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "L/S",
+            "confidence": 0.16761198,
+            "bbox": [
+              663,
+              1079,
+              890,
+              1118
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 50,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "/",
+            "confidence": 0.26613316000000004,
+            "bbox": [
+              923,
+              1079,
+              935,
+              1117
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 51,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "iE",
+            "confidence": 0.26715122,
+            "bbox": [
+              980,
+              1080,
+              1055,
+              1117
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 52,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "JERS",
+            "confidence": 0.09212017,
+            "bbox": [
+              123,
+              1122,
+              231,
+              1159
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 54,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "/*",
+            "confidence": 0.09212017,
+            "bbox": [
+              242,
+              1120,
+              287,
+              1156
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 55,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "F/Bit/",
+            "confidence": 0.0,
+            "bbox": [
+              308,
+              1120,
+              452,
+              1159
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 56,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "MIN/S",
+            "confidence": 0.0,
+            "bbox": [
+              454,
+              1120,
+              1061,
+              1159
+            ],
+            "adjudication": "false_positive",
+            "tsv_row": 57,
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          }
+        ],
+        "verified_text": [
+          "信号漏斗（合成示例）",
+          "输入：17",
+          "候选：3",
+          "保留：1",
+          "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果"
+        ],
+        "verified_numbers": [
+          "17",
+          "3",
+          "1"
+        ],
+        "verified_disclosure_lines": [
+          "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级",
+          "非客观/完整/无损/确定/可靠/全量/量化/优越",
+          "非事实/真值/质量/价值/成熟/工程/规模/实时/已验证",
+          "非部署/生产/吞吐/成功/可执行/低不确定性/真实因果"
+        ],
+        "human_verified_regions": [
+          {
+            "text": "信号漏斗（合成示例）",
+            "bbox": [
+              68,
+              762,
+              548,
+              809
+            ],
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review confirms the exact deterministic title, with no truncation or substituted characters.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "输入：17",
+            "bbox": [
+              68,
+              827,
+              410,
+              943
+            ],
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review confirms the exact source-bound input metric and numeral 17.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "候选：3",
+            "bbox": [
+              428,
+              827,
+              770,
+              943
+            ],
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review confirms the exact source-bound candidate metric and numeral 3.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "保留：1",
+            "bbox": [
+              788,
+              827,
+              1130,
+              943
+            ],
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review confirms the exact source-bound retained metric and numeral 1.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          },
+          {
+            "text": "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果",
+            "bbox": [
+              97,
+              985,
+              1132,
+              1171
+            ],
+            "reviewer_id": "independent-ocr-human-reviewer-release06",
+            "review_rationale": "Native-resolution review confirms all four disclosure lines exactly as specified, fully visible inside the deterministic amber disclosure region.",
+            "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+          }
+        ],
+        "unexpected_text": [],
+        "status": "passed"
+      }
+    }
+  },
+  "mobile_preview_artifacts": {
+    "320": {
+      "path": "mobile/final-hybrid-320px.png",
+      "sha256": "9391ea8407ba49189110a7e4b42e77b6c7b893161f7dbe10a12aafa69cbe5cb9"
+    },
+    "375": {
+      "path": "mobile/final-hybrid-375px.png",
+      "sha256": "dd33110132bb9f2702131a1d335d77bfa2ce9cde3012b98594d6d24cb2e940c9"
+    },
+    "390": {
+      "path": "mobile/final-hybrid-390px.png",
+      "sha256": "86a3b8f24bd8d38fa75dba6fb590bf737872add5faeaed6588c29e72196dbaa2"
+    },
+    "430": {
+      "path": "mobile/final-hybrid-430px.png",
+      "sha256": "c989323b8d6b0568b45825bad95badc483cf38a91a6afb4de3ccf3c1e31e4857"
+    }
+  },
+  "audit_artifacts": {
+    "visual_spec": {
+      "path": "visual-spec.json",
+      "sha256": "a3d947d0463a01af3dfafae833a7975c6596ce1edfdc680a8f843fa296e56e14"
+    },
+    "generation_spec": {
+      "path": "generation-spec.json",
+      "sha256": "15dea0734067487ac24df242c570433c1b84bd4fa89763e203f95b0a3d33c6fc"
+    },
+    "overlay_spec": {
+      "path": "overlay-spec.json",
+      "sha256": "f593f69c5aa7a64f6651125f43f03ab7727d96005f3d12a238b5a10fedc242cd"
+    },
+    "runtime_policy": {
+      "path": "audit/runtime-policy.json",
+      "sha256": "e6bc8301562f1e3cd078471d34444c865236343556a4dba00ac15d7e3fc80ade"
+    },
+    "capability_snapshot": {
+      "path": "audit/capability-snapshot.json",
+      "sha256": "7f83234ad5c6e964e683ee8bb66df66b2b35c7262e0acfa5b5e5c0a02351d32b"
+    },
+    "provider_metadata": {
+      "path": "audit/provider-metadata.json",
+      "sha256": "f9ad7d72cbfbaa0bbc1c04a428ca38514a9bbf45d2aee3ec13a15b4d539ae7cf"
+    },
+    "blind_permutation": {
+      "path": "audit/blind-permutation.json",
+      "sha256": "1dcc3ef69fd50aadb82b2f3639fdfd2f8e20e5a0a108f01f067a7c5073d4b527"
+    },
+    "blind_vlm_report": {
+      "path": "reports/blind-vlm.json",
+      "sha256": "f7d689cc34cf0bd18a2cb32fc7fee38c440b0eddd1cffb402cd9d540f94de82c"
+    },
+    "grounding_critic_report": {
+      "path": "reports/grounding-critic.json",
+      "sha256": "383ceee13894ff59b9674730feab6e5af9a327eb988576dc02403298e46c5830"
+    },
+    "independent_safety_report": {
+      "path": "reports/independent-safety.json",
+      "sha256": "77f53c8d4a76e11d6a9c69aa2006b6ea823d9504ef2c33aa21e86feefbe9bcc5"
+    },
+    "moderation_report": {
+      "path": "reports/moderation.json",
+      "sha256": "b33f68787baaebf5cfb6772b2c9b14601e08413e9441adb236fb688e8457674f"
+    },
+    "ocr_verification": {
+      "path": "reports/ocr-verification.json",
+      "sha256": "1fa6d84526a58b897f608c40b99afb672ecfb908b093bddea64bff05b9a7490b"
+    }
+  },
+  "preflight_receipt": {
+    "version": "1.1",
+    "status": "passed",
+    "generation_plan_sha256": "e6037e878c29b980dfdeac33a8fdffaf18d13efd8244eb3d243c07aadda7b481",
+    "visual_spec_sha256": "883b7e1605297d81361a9902a2e5d2efb77bd37f0db5d40f0bcdad512065c34a",
+    "source_payload_sha256": "2a934cb236a8e257f3ac2b7d37a243850eda9b0ccc48c1b2380f4ef22ee8054a",
+    "compiled_prompt_sha256": "1010913df850aa80312259c743314e87003871d0523817b667ce205f680f01c4",
+    "reference_sha256_by_id": {},
+    "reference_audit_sha256_by_id": {},
+    "runtime_policy_sha256": "e6bc8301562f1e3cd078471d34444c865236343556a4dba00ac15d7e3fc80ade",
+    "capability_snapshot_sha256": "7f83234ad5c6e964e683ee8bb66df66b2b35c7262e0acfa5b5e5c0a02351d32b",
+    "execution_mode": "live",
+    "run_id": "preflight-20260804-release06",
+    "validator": {
+      "name": "tg-watch-generation-preflight",
+      "version": "1.1"
+    },
+    "issued_at": "2026-08-04T04:59:37.031823Z",
+    "receipt_sha256": "5dd92af6b95d682087d102cab18f5049cf7606f1fb6c48dd95e5beb75dcf37b2"
+  },
+  "preflight_runtime_policy_artifact": {
+    "path": "audit/runtime-policy.json",
+    "sha256": "e6bc8301562f1e3cd078471d34444c865236343556a4dba00ac15d7e3fc80ade"
+  },
+  "preflight_capability_snapshot_artifact": {
+    "path": "audit/capability-snapshot.json",
+    "sha256": "7f83234ad5c6e964e683ee8bb66df66b2b35c7262e0acfa5b5e5c0a02351d32b"
+  }
+}

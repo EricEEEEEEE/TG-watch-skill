@@ -1,6 +1,6 @@
 # Declarative raster rendering
 
-`scripts/layout.py` is a thin declarative layer over Pillow. Describe a card as a tree of
+`scripts/layout.py` is a thin deterministic declarative layer over Pillow. Describe a card as a tree of
 nodes; the engine measures and positions content instead of relying on handwritten absolute
 coordinates.
 
@@ -16,7 +16,7 @@ requires axes, geographic projection, or frame sequencing.
 
 ## Rendering boundary
 
-The image/video renderer:
+This deterministic image/video renderer:
 
 - receives `RenderSpec`, normally inside `{visual_spec, render_spec}`
 - validates every displayed field against `source_bindings`
@@ -38,7 +38,7 @@ Keep the two IR layers distinct:
 | `RenderSpec` | explicit image/video compiler step | `version`, `kind`, `title`, `subtitle`, `theme`, optional `width`/`accent`, exact `data`, `meta`, and `source_bindings` | semantic reclassification or automatic fact inference |
 | image/video renderer | deterministic code | validated `RenderSpec` only | choose grammar, search source payload, guess numbers |
 
-For image/video, package them as:
+For deterministic evidence image/video, package them as:
 
 ```json
 {"visual_spec": {}, "render_spec": {}}
@@ -56,25 +56,88 @@ result:
 
 ```json
 {
-  "data.delta_pct": {
+  "data.delta_text": {
     "inputs": ["$.current_price", "$.fair_anchor_price"],
-    "operation": "percent_delta",
-    "verified_result": "-1.563937442502299908003679853"
+    "operation": "format_percent_delta",
+    "verified_result": "-1.563937442502299908003679853%"
   }
 }
 ```
 
 The renderer recomputes `verified_result` from evidence and then compares the target value.
-Supported audited operations are `copy`, `delta`, `ratio`, `percent_delta`, `sum`,
-`zip_items`, `indexed_points`, `sequence_frames`, `endpoint_points`, `node_objects`,
+Use `format_percent_delta` for a current-versus-baseline percentage string when
+the plotted values retain another shared unit such as USD; the operation embeds
+`%` in `data.delta_text` without replacing the visual's quantitative unit.
+Supported audited operations are `copy`, `delta`, `ratio`, `percent_delta`,
+`format_percent_delta`, `sum`,
+`zip_items`, `object_items`, `indexed_points`, `sequence_frames`, `endpoint_points`, `node_objects`,
 `edge_objects`, `timeline_events`, `interval_band`, `before_after_items`, and
-`format_value_unit`. Reject unknown/free-form operations. Embed digests of both specs and
+`format_value_unit` / `format_percent`. Reject unknown/free-form operations. Embed digests of both specs and
 source-binding validation in artifact metadata. Do not allow fallback key search, numeric
 guessing, self-reported derived values, or silent zero/default substitution.
+
+RenderSpec is closed-schema at every level. Reject ignored top-level/data/meta/nested
+fields, numeric strings in quantitative leaves, incompatible display units, and any
+binding object with extra keys. A binding proves traceability only when its target is
+actually consumed by the selected renderer; metadata, style, or hidden fields cannot
+launder unused evidence.
+
+Quantitative data declares exactly one visible unit affix: `prefix`, `suffix`,
+`unit`, or (for a route) `distance_unit`. Multiple affixes fail before source-binding
+validation because renderer precedence would otherwise let one valid field hide or
+reinterpret another.
+
+Every renderer precedence branch is closed and mutually exclusive: never supply
+both `anchors` and `anchor`, `thresholds` and `threshold`, `intervals` and flat
+`low/high`, `points` and `point`, sequence `frames` and `points`, `radius_km` and
+`radius`, or a route `distance_label` alongside numeric distance formatting fields.
+
+Traceability is role- and relationship-aware, not just path-complete. Every active
+target has a closed evidence-role contract (`source→meta.source`,
+`time→meta.timestamp` or a time slot, `unit→unit display`, `scalar→current/value`,
+`anchor→anchor`, `threshold→threshold`, geo roles→map geometry, and network
+roles→nodes/edges). Registered structural operations also have ordered input-role
+signatures. For repeated objects such as items, points, events, frames, nodes, edges,
+anchors, thresholds, and intervals, accept only:
+
+1. a direct/copy binding for the complete collection or row;
+2. a registered parent operation (`zip_items`, `object_items`, `timeline_events`,
+   `node_objects`, and similar); or
+3. leaf bindings from the same non-root indexed source record, with source and target
+   indices aligned and no record reused across rows.
+
+This prevents label/value permutation and role laundering even when every individual
+value is genuine. If the source does not encode the relationship, use text rather than
+inventing a deterministic visual association.
+
+Apply the same rule to singleton objects and tuples. A point/center/estimate/anchor
+uses a complete source object or direct leaves with one immediate source parent;
+flat `low/high` may share the root. Dynamic singleton labels require a dedicated
+non-root label/value record. Direct leaf bindings retain semantic slots: first-axis
+`lat|latitude|x` cannot feed second-axis `lon|lng|longitude|y`, `low` cannot feed
+`high`, and network edge `source|from` cannot feed `target|to`.
+
+Visual hierarchy is contract data: `RenderSpec.title` exact-matches
+`VisualSpec.headline`, and `RenderSpec.subtitle` exact-matches `VisualSpec.answer`.
+For structural operations that assign fixed labels, input order is also factual:
+`endpoint_points` accepts origin/start then destination/end (or an aligned `[0],[1]`
+pair), and `before_after_items` accepts previous/before then current/after. Reversing
+the inputs and recomputing a self-consistent result still fails.
+
+Historical untyped VisualSpec 2.0 bundles are readable only inside live release
+validation after an external detached attestation has verified. That validator passes
+an in-process, non-serializable capability to the legacy reader. The normal renderer
+CLI exposes no legacy bypass; fixture, unsigned live, and failed-attestation contexts
+must reject the same bytes.
 
 A standalone image/video `RenderSpec` may omit `source_bindings` for a clearly marked local
 fixture or legacy exploration only. Production and high-risk gates require the validated
 bundle.
+The in-process validated bundle carries a non-serializable capability plus a digest
+over both specs, bindings, and compatibility state. Any later mutation fails on the
+next render/validation call. PNG/GIF metadata claiming `verified` is never sufficient:
+`validate_visual.py` must receive and revalidate the matching bundle unless
+`--allow-unverified` is explicitly used for a prototype.
 
 ## Themes
 
@@ -167,8 +230,9 @@ let color create a state.
 2. Verify evidence and `source_path` using `semantic-roles.md`.
 3. For text, pass `VisualSpec` to the text compiler/adapter and inspect both rich and HTML
    paths.
-4. For image/video, explicitly compile `VisualSpec` into a source-bound `RenderSpec`.
-5. Validate the `{visual_spec, render_spec}` image/video bundle.
+4. For deterministic evidence image/video or a deterministic hybrid overlay, explicitly compile
+   `VisualSpec` into a source-bound `RenderSpec`.
+5. Validate the `{visual_spec, render_spec}` deterministic bundle.
 6. Dispatch `RenderSpec.kind` to a renderer.
 7. Render normal, missing, extreme, and long-CJK fixtures.
 8. Inspect source plus 320, 375, 390, and 430 px outputs.

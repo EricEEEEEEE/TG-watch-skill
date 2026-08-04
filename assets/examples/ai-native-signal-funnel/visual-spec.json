@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "primary_question": "多源输入被筛选后，如何一眼看懂从噪声到单一方向的机制？",
+  "headline": "信号漏斗（合成示例）",
+  "answer": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+  "semantic_roles": [
+    "scalar",
+    "status",
+    "source",
+    "time",
+    "network"
+  ],
+  "intents": [
+    "network",
+    "digest"
+  ],
+  "evidence": [
+    {
+      "label": "标题",
+      "value": "信号漏斗（合成示例）",
+      "role": "status",
+      "source_path": "$.title"
+    },
+    {
+      "label": "输入",
+      "value": "输入：17",
+      "role": "scalar",
+      "source_path": "$.counts.input"
+    },
+    {
+      "label": "候选",
+      "value": "候选：3",
+      "role": "scalar",
+      "source_path": "$.counts.candidates"
+    },
+    {
+      "label": "保留",
+      "value": "保留：1",
+      "role": "scalar",
+      "source_path": "$.counts.kept"
+    },
+    {
+      "label": "结论",
+      "value": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+      "role": "status",
+      "source_path": "$.summary"
+    },
+    {
+      "label": "来源",
+      "value": "来源：TG Watch 合成数据",
+      "role": "source",
+      "source_path": "$.source"
+    },
+    {
+      "label": "时间",
+      "value": "时间：2026-08-03 21:00 SGT",
+      "role": "time",
+      "source_path": "$.timestamp"
+    }
+  ],
+  "scores": {
+    "text": 62,
+    "image": 88,
+    "video": 28
+  },
+  "selected_modality": "image",
+  "delivery_format": "photo",
+  "fallback_chain": [
+    "image",
+    "text"
+  ],
+  "selection_reason": "AI 插画解释信号筛选机制；确定性叠加层和 native caption 承载全部事实。",
+  "grammar": "illustrated-infographic",
+  "feature_gate": {
+    "rich_messages": false,
+    "images": true,
+    "videos": true,
+    "max_rich_text_chars": 32768,
+    "max_html_chars": 4096
+  },
+  "warnings": [
+    "Synthetic fixture; not a real alert or event."
+  ],
+  "representation_role": "hybrid",
+  "narrative_roles": [
+    "mechanism",
+    "tension",
+    "theme"
+  ],
+  "model_gate": {
+    "llm_planner": true,
+    "image_generator": true,
+    "video_generator": false,
+    "vision_critic": true,
+    "ocr": true,
+    "external_payload_allowed": true
+  },
+  "strategy_fallback_chain": [
+    "hybrid-image",
+    "deterministic-image",
+    "text"
+  ]
+}

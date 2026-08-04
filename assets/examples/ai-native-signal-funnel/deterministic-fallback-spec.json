@@ -1,0 +1,228 @@
+{
+  "visual_spec": {
+    "schema_version": "2.0",
+    "primary_question": "多源输入被筛选后，如何一眼看懂从噪声到单一方向的机制？",
+    "headline": "信号漏斗（合成示例）",
+    "answer": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+    "semantic_roles": [
+      "scalar",
+      "category",
+      "status",
+      "source",
+      "time",
+      "network"
+    ],
+    "intents": [
+      "network",
+      "digest"
+    ],
+    "evidence": [
+      {
+        "label": "标题",
+        "value": "信号漏斗（合成示例）",
+        "role": "category",
+        "source_path": "$.title"
+      },
+      {
+        "label": "结论",
+        "value": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+        "role": "status",
+        "source_path": "$.summary"
+      },
+      {
+        "label": "输入",
+        "value": "输入：17",
+        "role": "scalar",
+        "source_path": "$.counts.input"
+      },
+      {
+        "label": "候选",
+        "value": "候选：3",
+        "role": "scalar",
+        "source_path": "$.counts.candidates"
+      },
+      {
+        "label": "保留",
+        "value": "保留：1",
+        "role": "scalar",
+        "source_path": "$.counts.kept"
+      },
+      {
+        "label": "输入节点",
+        "value": "input",
+        "role": "network",
+        "source_path": "$.graph.node_ids[0]"
+      },
+      {
+        "label": "候选节点",
+        "value": "candidates",
+        "role": "network",
+        "source_path": "$.graph.node_ids[1]"
+      },
+      {
+        "label": "保留节点",
+        "value": "kept",
+        "role": "network",
+        "source_path": "$.graph.node_ids[2]"
+      },
+      {
+        "label": "边",
+        "value": "[{\"source\":\"input\",\"target\":\"candidates\"},{\"source\":\"candidates\",\"target\":\"kept\"}]",
+        "role": "network",
+        "source_path": "$.graph.edges"
+      },
+      {
+        "label": "有向",
+        "value": "true",
+        "role": "network",
+        "source_path": "$.graph.directed"
+      },
+      {
+        "label": "来源",
+        "value": "来源：TG Watch 合成数据",
+        "role": "source",
+        "source_path": "$.source"
+      },
+      {
+        "label": "时间",
+        "value": "时间：2026-08-03 21:00 SGT",
+        "role": "time",
+        "source_path": "$.timestamp"
+      }
+    ],
+    "scores": {
+      "text": 60,
+      "image": 88,
+      "video": 10
+    },
+    "selected_modality": "image",
+    "fallback_chain": [
+      "image",
+      "text"
+    ],
+    "selection_reason": "确定性 node-link 图直接展示 source-bound 流程。",
+    "grammar": "node-link",
+    "feature_gate": {
+      "rich_messages": false,
+      "images": true,
+      "videos": true,
+      "max_rich_text_chars": 32768,
+      "max_html_chars": 4096
+    },
+    "representation_role": "evidence",
+    "narrative_roles": [],
+    "model_gate": {
+      "llm_planner": false,
+      "image_generator": false,
+      "video_generator": false,
+      "vision_critic": false,
+      "ocr": false,
+      "external_payload_allowed": false
+    },
+    "strategy_fallback_chain": [
+      "deterministic-image",
+      "text"
+    ],
+    "warnings": []
+  },
+  "render_spec": {
+    "version": "1.0",
+    "kind": "network",
+    "title": "信号漏斗（合成示例）",
+    "subtitle": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+    "theme": "dark",
+    "data": {
+      "nodes": [
+        {
+          "id": "input",
+          "label": "输入：17",
+          "color": "#64748b"
+        },
+        {
+          "id": "candidates",
+          "label": "候选：3",
+          "color": "#22d3ee"
+        },
+        {
+          "id": "kept",
+          "label": "保留：1",
+          "color": "#f4b942"
+        }
+      ],
+      "edges": [
+        {
+          "source": "input",
+          "target": "candidates"
+        },
+        {
+          "source": "candidates",
+          "target": "kept"
+        }
+      ],
+      "directed": true
+    },
+    "meta": {
+      "source": "来源：TG Watch 合成数据",
+      "timestamp": "时间：2026-08-03 21:00 SGT"
+    },
+    "source_bindings": {
+      "title": {
+        "inputs": [
+          "$.title"
+        ],
+        "operation": "copy",
+        "verified_result": "信号漏斗（合成示例）"
+      },
+      "subtitle": {
+        "inputs": [
+          "$.summary"
+        ],
+        "operation": "copy",
+        "verified_result": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。"
+      },
+      "data.nodes[0].id": {
+        "source_path": "$.graph.node_ids[0]"
+      },
+      "data.nodes[0].label": {
+        "source_path": "$.counts.input"
+      },
+      "data.nodes[1].id": {
+        "source_path": "$.graph.node_ids[1]"
+      },
+      "data.nodes[1].label": {
+        "source_path": "$.counts.candidates"
+      },
+      "data.nodes[2].id": {
+        "source_path": "$.graph.node_ids[2]"
+      },
+      "data.nodes[2].label": {
+        "source_path": "$.counts.kept"
+      },
+      "data.edges": {
+        "inputs": [
+          "$.graph.edges"
+        ],
+        "operation": "edge_objects",
+        "verified_result": [
+          {
+            "source": "input",
+            "target": "candidates"
+          },
+          {
+            "source": "candidates",
+            "target": "kept"
+          }
+        ]
+      },
+      "data.directed": {
+        "source_path": "$.graph.directed"
+      },
+      "meta.source": {
+        "source_path": "$.source"
+      },
+      "meta.timestamp": {
+        "source_path": "$.timestamp"
+      }
+    }
+  }
+}

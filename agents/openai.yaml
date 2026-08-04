@@ -1,4 +1,4 @@
 interface:
   display_name: "TG Watch Visual System"
-  short_description: "Compile any script into optimal Telegram visuals."
-  default_prompt: "Use $tg-watch-visual-system to inspect this script and implement its optimal Telegram-facing text, image, map, or motion visual with a verified fallback."
+  short_description: "Compile scripts into grounded AI-native Telegram visuals."
+  default_prompt: "Use $tg-watch-visual-system to inspect this script and implement the best source-grounded Telegram text, evidence visual, editorial comic, hybrid graphic, or motion output with mobile QA and fail-closed fallback."

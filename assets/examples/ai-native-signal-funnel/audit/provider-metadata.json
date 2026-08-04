@@ -1,0 +1,27 @@
+{
+  "model": {
+    "provider": "OpenAI Media Service API",
+    "id": "gpt-image",
+    "version": "2.0"
+  },
+  "request_ids": [
+    "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+    "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f"
+  ],
+  "candidate_hashes": [
+    "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+    "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d"
+  ],
+  "prompt_sha256": "1010913df850aa80312259c743314e87003871d0523817b667ce205f680f01c4",
+  "latency_ms": 240000,
+  "latency_measurement": "observer wall-clock estimate; provider latency not exposed",
+  "preflight_receipt_sha256": "5dd92af6b95d682087d102cab18f5049cf7606f1fb6c48dd95e5beb75dcf37b2",
+  "request_preflight_receipt_sha256": {
+    "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e": "5dd92af6b95d682087d102cab18f5049cf7606f1fb6c48dd95e5beb75dcf37b2",
+    "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f": "5dd92af6b95d682087d102cab18f5049cf7606f1fb6c48dd95e5beb75dcf37b2"
+  },
+  "request_started_at_by_id": {
+    "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e": "2026-08-04T05:01:28.645Z",
+    "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f": "2026-08-04T05:03:25.740Z"
+  }
+}

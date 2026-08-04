@@ -47,6 +47,15 @@ choice, not permission to discard provenance. When one Telegram text budget cann
 the complete fallback, use the ordered continuations returned by
 `render_html_fallback_parts()` / `render_message()` and preserve every fact.
 
+`native-location` is a visible data carrier, so it consumes only display-authorized
+`geo_point` evidence. Accept one typed point object or one latitude/longitude leaf
+pair from the same immediate source record (the source root is valid for a flat pair).
+Reject ambiguous duplicates, cross-parent coordinates, reserved `audit-only` paths,
+booleans masquerading as numbers, JSON strings that merely look numeric, and
+out-of-range values. Both scalar leaves and composite point members must decode
+from `source_value_json` as finite JSON numbers; otherwise fall back to HTML
+instead of assembling a synthetic point.
+
 ## Information order
 
 Write in this order:
