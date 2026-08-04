@@ -1,0 +1,20 @@
+{
+  "model": {
+    "provider": "OpenAI Media Service API",
+    "id": "gpt-image",
+    "version": "2.0"
+  },
+  "source": "Codex built-in imagegen tool contract and observed execution",
+  "observed_at": "2026-08-04T12:04:49+08:00",
+  "capability_resolution": {
+    "llm_planner": true,
+    "image_generator": true,
+    "vision_critic": true,
+    "ocr": true
+  },
+  "not_exposed": [
+    "seed",
+    "per-category moderation scores",
+    "exact latency"
+  ]
+}

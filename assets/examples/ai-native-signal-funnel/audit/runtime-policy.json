@@ -1,0 +1,15 @@
+{
+  "model_gate": {
+    "llm_planner": true,
+    "image_generator": true,
+    "video_generator": false,
+    "vision_critic": true,
+    "ocr": true,
+    "external_payload_allowed": true
+  },
+  "source_media_verified": false,
+  "source_payload_sent": false,
+  "authority_source": "User-approved AI-model use for this skill upgrade",
+  "authorized_scope": "Two abstract synthetic-fixture candidates; no source payload or private data sent",
+  "observed_at": "2026-08-04T12:04:49+08:00"
+}

@@ -34,39 +34,39 @@ class SourceTraceabilityTests(unittest.TestCase):
             ),
             intents=(VisualIntent.THRESHOLD_DISTANCE,),
             evidence=(
-                VisualDatum(
+                VisualDatum.from_source(
                     label="Label",
-                    value="Capacity",
+                    source_value="Capacity",
                     role=SemanticRole.CATEGORY,
                     source_path="$.label",
                 ),
-                VisualDatum(
+                VisualDatum.from_source(
                     label="Current",
-                    value="73",
+                    source_value=73,
                     role=SemanticRole.SCALAR,
                     source_path="$.value",
                 ),
-                VisualDatum(
+                VisualDatum.from_source(
                     label="Threshold",
-                    value="85",
+                    source_value=85,
                     role=SemanticRole.THRESHOLD,
                     source_path="$.threshold",
                 ),
-                VisualDatum(
+                VisualDatum.from_source(
                     label="Unit",
-                    value="%",
+                    source_value="%",
                     role=SemanticRole.UNIT,
                     source_path="$.unit",
                 ),
-                VisualDatum(
+                VisualDatum.from_source(
                     label="Source",
-                    value="metrics API",
+                    source_value="metrics API",
                     role=SemanticRole.SOURCE,
                     source_path="$.source",
                 ),
-                VisualDatum(
+                VisualDatum.from_source(
                     label="Timestamp",
-                    value="2026-07-23 09:30 SGT",
+                    source_value="2026-07-23 09:30 SGT",
                     role=SemanticRole.TIME,
                     source_path="$.timestamp",
                 ),
@@ -121,6 +121,7 @@ class SourceTraceabilityTests(unittest.TestCase):
 
     def test_copy_cannot_change_the_evidence_value(self):
         bundle = copy.deepcopy(self._bundle())
+        bundle["visual_spec"]["headline"] = "Risk-free opportunity"
         bundle["render_spec"]["title"] = "Risk-free opportunity"
         with self.assertRaisesRegex(V.RenderSpecError, "target mismatch"):
             V.load_render_spec(bundle)

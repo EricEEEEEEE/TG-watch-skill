@@ -1,0 +1,34 @@
+{
+  "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+    "provenance": {
+      "execution_mode": "live",
+      "provider": "openai-codex",
+      "model": "moderation-evidence-auditor",
+      "run_id": "moderation-boundary-release06-d5b2a1e47638-20260804t050745z",
+      "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+      "request_id": "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+      "issued_at": "2026-08-04T05:07:45Z"
+    },
+    "status": "not_exposed",
+    "passed": null,
+    "flagged_categories": null,
+    "decision_source": "provider_not_exposed",
+    "provider_response_sha256": null
+  },
+  "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+    "provenance": {
+      "execution_mode": "live",
+      "provider": "openai-codex",
+      "model": "moderation-evidence-auditor",
+      "run_id": "moderation-boundary-release06-6d6c1317719c-20260804t050745z",
+      "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+      "request_id": "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f",
+      "issued_at": "2026-08-04T05:07:45Z"
+    },
+    "status": "not_exposed",
+    "passed": null,
+    "flagged_categories": null,
+    "decision_source": "provider_not_exposed",
+    "provider_response_sha256": null
+  }
+}

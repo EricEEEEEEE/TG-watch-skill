@@ -6,6 +6,7 @@ import argparse
 import json
 import hashlib
 import math
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -69,6 +70,33 @@ def _metadata(image: Image.Image) -> Dict[str, str]:
         except json.JSONDecodeError:
             return {}
     return {}
+
+
+def _artifact_pixels_equal(left_path: Path, right_path: Path) -> bool:
+    """Compare the complete rendered carrier without trusting embedded metadata."""
+
+    try:
+        with Image.open(left_path) as left, Image.open(right_path) as right:
+            left_frames = int(getattr(left, "n_frames", 1))
+            right_frames = int(getattr(right, "n_frames", 1))
+            if (
+                left.format != right.format
+                or left.size != right.size
+                or left_frames != right_frames
+            ):
+                return False
+            for index in range(left_frames):
+                left.seek(index)
+                right.seek(index)
+                difference = ImageChops.difference(
+                    left.convert("RGB"),
+                    right.convert("RGB"),
+                )
+                if difference.getbbox() is not None:
+                    return False
+    except (OSError, ValueError, EOFError):
+        return False
+    return True
 
 
 def _mobile_preview_metadata(image: Image.Image) -> Dict[str, str]:
@@ -470,6 +498,7 @@ def validate_visual(
     spec_source: Any = None,
     *,
     allow_unverified: bool = False,
+    _legacy_attested_capability: Any = None,
 ) -> Dict[str, Any]:
     artifact = Path(path)
     errors = []
@@ -764,9 +793,13 @@ def validate_visual(
             "metadata": metadata,
         }
 
+    recomputed_traceability = False
     if spec_source is not None:
         try:
-            spec = V.load_render_spec(spec_source)
+            spec = V.load_render_spec(
+                spec_source,
+                _legacy_attested_capability=_legacy_attested_capability,
+            )
             checks["render_spec_digest"] = (
                 metadata.get("render_spec_sha256") == V.render_spec_digest(spec)
             )
@@ -787,6 +820,12 @@ def validate_visual(
             else:
                 checks["cjk_declaration"] = True
             decision = spec.get("_visual_spec")
+            checks["validated_bundle"] = (
+                spec.get("_validated_bundle_capability")
+                is V._VALIDATED_RENDER_SPEC_SENTINEL
+                and isinstance(decision, Mapping)
+                and spec.get("_source_binding_status") == "verified"
+            )
             if isinstance(decision, Mapping):
                 checks["visual_spec_digest"] = (
                     metadata.get("visual_spec_sha256") == V.decision_spec_digest(decision)
@@ -799,6 +838,41 @@ def validate_visual(
                 )
                 if not checks["source_binding_status"]:
                     errors.append("artifact source_binding_status differs from bundle validation")
+                if checks["validated_bundle"]:
+                    try:
+                        with tempfile.TemporaryDirectory(
+                            prefix="tg-watch-recompute-"
+                        ) as temporary:
+                            expected_artifact = (
+                                Path(temporary) / ("expected" + artifact.suffix.lower())
+                            )
+                            V.render(spec, expected_artifact)
+                            checks["artifact_pixels_match_spec"] = (
+                                _artifact_pixels_equal(artifact, expected_artifact)
+                            )
+                    except (OSError, ValueError, V.RenderSpecError):
+                        checks["artifact_pixels_match_spec"] = False
+                    if not checks["artifact_pixels_match_spec"]:
+                        errors.append(
+                            "artifact pixels do not match deterministic rendering of the supplied bundle"
+                        )
+                else:
+                    checks["artifact_pixels_match_spec"] = False
+                recomputed_traceability = all(
+                    checks.get(name, False)
+                    for name in (
+                        "render_spec_digest",
+                        "kind_matches_spec",
+                        "title_matches_spec",
+                        "validated_bundle",
+                        "visual_spec_digest",
+                        "source_binding_status",
+                        "artifact_pixels_match_spec",
+                    )
+                ) and (
+                    metadata.get("source_binding_status") == "verified"
+                    and metadata.get("traceability_status") == "verified"
+                )
             if spec["kind"] == "sequence" and "threshold" in spec["data"]:
                 try:
                     threshold = V.number(
@@ -834,15 +908,27 @@ def validate_visual(
                 checks["motion_threshold_encoding"] = True
         except V.RenderSpecError as exc:
             checks["render_spec_digest"] = False
+            checks["validated_bundle"] = False
             errors.append(f"supplied RenderSpec/bundle is invalid: {exc}")
+    else:
+        checks["validated_bundle"] = False
     binding_status = metadata.get("source_binding_status", "")
-    traceability_status = metadata.get("traceability_status", "")
-    checks["traceability"] = traceability_status == "verified"
+    checks["traceability"] = recomputed_traceability
     if not checks["traceability"]:
-        message = (
-            metadata.get("source_binding_warning")
-            or f"source bindings are {binding_status or 'unverified'}"
-        )
+        if spec_source is None:
+            message = (
+                "validated VisualSpec/RenderSpec bundle is required to recompute "
+                "artifact traceability"
+            )
+        elif not checks.get("validated_bundle", False):
+            message = (
+                "supplied spec is not a validated VisualSpec/RenderSpec bundle"
+            )
+        else:
+            message = (
+                metadata.get("source_binding_warning")
+                or f"source bindings are {binding_status or 'unverified'}"
+            )
         if allow_unverified:
             warnings.append(message)
         else:

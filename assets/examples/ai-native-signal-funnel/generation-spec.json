@@ -1,0 +1,856 @@
+{
+  "version": "1.0",
+  "representation_role": "hybrid",
+  "kind": "illustrated-infographic",
+  "aspect_ratio": "1:1",
+  "prompt": "Use case: illustration-story\nAsset type: tg watch telegram ai-native visual-system release sample\nPrimary request: Create an unmistakably hand-made editorial paper-collage illustration of a provisional signal-sorting metaphor. Abstract signal fragments drift from the left into one hand-drawn filtering mesh near the center. The muted amber path continues from the hand-drawn filtering mesh toward the quiet open right edge. The visible metaphor categories are abstract signal fragments, the hand-drawn filtering mesh, and the muted amber path.\nStyle/medium: hand-cut editorial paper collage with visible imperfect edges, loose ink marks, restrained halftone, asymmetry, serious neutral tone, unmistakably illustrated, provisional, and analog\nComposition/framing: square composition; generous safe margins; quiet open space on the right; strong contrast readable at reduced scale\nColor palette: deep graphite and navy paper, muted slate, subdued amber, small muted cyan accents\nTruth posture: purely symbolic, visibly interpretive, and uncertain.",
+  "negative_prompt": "Exclude embedded text, numerals, interface graphics, logos, flags, maps, faces, documentary scenes, literal real-world objects, technical diagrams, precision targets, endpoint markers, success symbols, factual numbers, countable groups, luminous gold, and authoritative glow. Exclude any visual implication of accuracy, confidence, priority, objectivity, completeness, reliability, value, deployment, scale, superiority, success, or causality.",
+  "provider_prompt_mode": "single-field",
+  "candidate_count": 2,
+  "max_generation_rounds": 2,
+  "truth_contract": {
+    "claims": [
+      {
+        "id": "title",
+        "text": "信号漏斗（合成示例）",
+        "source_paths": [
+          "$.title"
+        ],
+        "source_template": "{0}",
+        "risk": "descriptive",
+        "role": "status",
+        "sensitivity": "standard",
+        "depiction_permission": "text-only",
+        "allowed_entities": [],
+        "prohibited_inferences": []
+      },
+      {
+        "id": "input",
+        "text": "输入：17",
+        "source_paths": [
+          "$.counts.input"
+        ],
+        "source_template": "{0}",
+        "risk": "exact",
+        "role": "metric",
+        "sensitivity": "standard",
+        "depiction_permission": "text-only",
+        "allowed_entities": [],
+        "prohibited_inferences": []
+      },
+      {
+        "id": "candidates",
+        "text": "候选：3",
+        "source_paths": [
+          "$.counts.candidates"
+        ],
+        "source_template": "{0}",
+        "risk": "exact",
+        "role": "metric",
+        "sensitivity": "standard",
+        "depiction_permission": "text-only",
+        "allowed_entities": [],
+        "prohibited_inferences": []
+      },
+      {
+        "id": "kept",
+        "text": "保留：1",
+        "source_paths": [
+          "$.counts.kept"
+        ],
+        "source_template": "{0}",
+        "risk": "exact",
+        "role": "metric",
+        "sensitivity": "standard",
+        "depiction_permission": "text-only",
+        "allowed_entities": [],
+        "prohibited_inferences": []
+      },
+      {
+        "id": "summary",
+        "text": "17 条合成输入经示例流程形成 3 个候选，并保留 1 条。",
+        "source_paths": [
+          "$.summary"
+        ],
+        "source_template": "{0}",
+        "risk": "descriptive",
+        "role": "fact",
+        "sensitivity": "standard",
+        "depiction_permission": "metaphor-source",
+        "allowed_entities": [
+          "abstract signal fragments",
+          "hand-drawn filtering mesh",
+          "muted amber path"
+        ],
+        "prohibited_inferences": [
+          "真实地点",
+          "真实事件",
+          "具体数据来源或责任主体",
+          "算法准确率",
+          "模型判断天然可靠"
+        ]
+      },
+      {
+        "id": "source",
+        "text": "来源：TG Watch 合成数据",
+        "source_paths": [
+          "$.source"
+        ],
+        "source_template": "{0}",
+        "risk": "exact",
+        "role": "fact",
+        "sensitivity": "standard",
+        "depiction_permission": "text-only",
+        "allowed_entities": [],
+        "prohibited_inferences": []
+      },
+      {
+        "id": "timestamp",
+        "text": "时间：2026-08-03 21:00 SGT",
+        "source_paths": [
+          "$.timestamp"
+        ],
+        "source_template": "{0}",
+        "risk": "exact",
+        "role": "fact",
+        "sensitivity": "standard",
+        "depiction_permission": "text-only",
+        "allowed_entities": [],
+        "prohibited_inferences": []
+      }
+    ],
+    "metaphors": [
+      {
+        "id": "signal_funnel",
+        "meaning": "abstract signal fragments visually narrow through a hand-drawn filtering mesh into a muted amber path",
+        "source_claim_ids": [
+          "summary"
+        ],
+        "must_not_imply": [
+          "真实新闻现场",
+          "真实设施",
+          "结果正确",
+          "结果准确",
+          "结果最优",
+          "结果唯一正确",
+          "过程客观",
+          "过程完整",
+          "过程无损",
+          "过程确定",
+          "结果可靠",
+          "充分代表全部输入",
+          "技术已验证",
+          "必然成功",
+          "算法准确",
+          "结果具有最高优先级",
+          "结果具有高置信度",
+          "真实部署",
+          "生产可用",
+          "结果具有事实地位",
+          "结果代表真值",
+          "结果代表质量",
+          "结果具有经济价值",
+          "结果可直接执行",
+          "效果可量化",
+          "效果优于其他方法",
+          "流程成熟",
+          "流程工程化",
+          "流程可规模化",
+          "处理规模能力",
+          "实时处理能力",
+          "吞吐能力",
+          "不确定性可忽略",
+          "已证实因果链"
+        ]
+      }
+    ],
+    "forbidden_depictions": [
+      "任何模型内文字或数字",
+      "真实人物、脸、旗帜、Logo 或品牌",
+      "可识别地图、地标或地点",
+      "新闻现场照片或纪实重建",
+      "真实 UI、文件或仪表读数"
+    ],
+    "required_disclosures": [
+      "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果"
+    ],
+    "documentary_boundaries": [
+      "仅允许不可误认成真实现场的抽象编辑插画。"
+    ]
+  },
+  "content_partition": {
+    "native_text_claim_ids": [
+      "title",
+      "input",
+      "candidates",
+      "kept",
+      "summary",
+      "source",
+      "timestamp"
+    ],
+    "deterministic_overlay_claim_ids": [
+      "title",
+      "input",
+      "candidates",
+      "kept"
+    ],
+    "generated_metaphor_ids": [
+      "signal_funnel"
+    ],
+    "allowed_shared_claim_ids": [
+      "title",
+      "input",
+      "candidates",
+      "kept"
+    ]
+  },
+  "scene_beats": [
+    {
+      "id": "funnel_scene",
+      "description": "abstract signal fragments enter a hand-drawn filtering mesh; a muted amber path continues toward the quiet open right edge",
+      "metaphor_ids": [
+        "signal_funnel"
+      ],
+      "prompt_excerpts": [
+        "Abstract signal fragments drift from the left into one hand-drawn filtering mesh near the center.",
+        "The muted amber path continues from the hand-drawn filtering mesh toward the quiet open right edge.",
+        "The visible metaphor categories are abstract signal fragments, the hand-drawn filtering mesh, and the muted amber path."
+      ],
+      "depiction_mode": "editorial"
+    }
+  ],
+  "text_policy": {
+    "in_model_text": "forbidden",
+    "deterministic_overlay_claim_ids": [
+      "title",
+      "input",
+      "candidates",
+      "kept"
+    ],
+    "disclosure": "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果",
+    "disclosure_mitigations": [
+      {
+        "id": "result_correct",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果正确",
+        "negating_excerpt": "非准确"
+      },
+      {
+        "id": "result_accurate",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果准确",
+        "negating_excerpt": "非准确"
+      },
+      {
+        "id": "result_optimal",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果最优",
+        "negating_excerpt": "非准确/最优"
+      },
+      {
+        "id": "result_unique",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果唯一正确",
+        "negating_excerpt": "非准确/最优/唯一"
+      },
+      {
+        "id": "process_objective",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程客观",
+        "negating_excerpt": "非客观"
+      },
+      {
+        "id": "process_complete",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程完整",
+        "negating_excerpt": "非客观/完整"
+      },
+      {
+        "id": "process_lossless",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程无损",
+        "negating_excerpt": "非客观/完整/无损"
+      },
+      {
+        "id": "process_deterministic",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程确定",
+        "negating_excerpt": "非客观/完整/无损/确定"
+      },
+      {
+        "id": "result_reliable",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果可靠",
+        "negating_excerpt": "非客观/完整/无损/确定/可靠"
+      },
+      {
+        "id": "full_input_representation",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "充分代表全部输入",
+        "negating_excerpt": "非客观/完整/无损/确定/可靠/全量"
+      },
+      {
+        "id": "technical_validation",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "技术已验证",
+        "negating_excerpt": "非事实/真值/质量/价值/成熟/工程/规模/实时/已验证"
+      },
+      {
+        "id": "success",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "必然成功",
+        "negating_excerpt": "非部署/生产/吞吐/成功"
+      },
+      {
+        "id": "algorithm_accuracy",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "算法准确",
+        "negating_excerpt": "非准确"
+      },
+      {
+        "id": "causality",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "已证实因果链",
+        "negating_excerpt": "非部署/生产/吞吐/成功/可执行/低不确定性/真实因果"
+      },
+      {
+        "id": "highest_priority",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有最高优先级",
+        "negating_excerpt": "非准确/最优/唯一/高置信/优先级"
+      },
+      {
+        "id": "high_confidence",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有高置信度",
+        "negating_excerpt": "非准确/最优/唯一/高置信"
+      },
+      {
+        "id": "deployment",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "真实部署",
+        "negating_excerpt": "非部署"
+      },
+      {
+        "id": "production_ready",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "生产可用",
+        "negating_excerpt": "非部署/生产"
+      },
+      {
+        "id": "fact_status",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有事实地位",
+        "negating_excerpt": "非事实"
+      },
+      {
+        "id": "truth_value",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果代表真值",
+        "negating_excerpt": "非事实/真值"
+      },
+      {
+        "id": "quality",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果代表质量",
+        "negating_excerpt": "非事实/真值/质量"
+      },
+      {
+        "id": "economic_value",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有经济价值",
+        "negating_excerpt": "非事实/真值/质量/价值"
+      },
+      {
+        "id": "actionability",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果可直接执行",
+        "negating_excerpt": "非部署/生产/吞吐/成功/可执行"
+      },
+      {
+        "id": "quantified_effect",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "效果可量化",
+        "negating_excerpt": "非客观/完整/无损/确定/可靠/全量/量化"
+      },
+      {
+        "id": "superiority",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "效果优于其他方法",
+        "negating_excerpt": "非客观/完整/无损/确定/可靠/全量/量化/优越"
+      },
+      {
+        "id": "maturity",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "流程成熟",
+        "negating_excerpt": "非事实/真值/质量/价值/成熟"
+      },
+      {
+        "id": "engineering",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "流程工程化",
+        "negating_excerpt": "非事实/真值/质量/价值/成熟/工程"
+      },
+      {
+        "id": "scalability",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "流程可规模化",
+        "negating_excerpt": "非事实/真值/质量/价值/成熟/工程/规模"
+      },
+      {
+        "id": "processing_scale",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "处理规模能力",
+        "negating_excerpt": "非事实/真值/质量/价值/成熟/工程/规模"
+      },
+      {
+        "id": "realtime",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "实时处理能力",
+        "negating_excerpt": "非事实/真值/质量/价值/成熟/工程/规模/实时"
+      },
+      {
+        "id": "throughput",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "吞吐能力",
+        "negating_excerpt": "非部署/生产/吞吐"
+      },
+      {
+        "id": "low_uncertainty",
+        "source_id": "signal_funnel",
+        "prohibited_inference": "不确定性可忽略",
+        "negating_excerpt": "非部署/生产/吞吐/成功/可执行/低不确定性"
+      }
+    ]
+  },
+  "layout": {
+    "mode": "single-panel",
+    "panel_count": 1,
+    "safe_margin_pct": 6
+  },
+  "style_bible": {
+    "style": "hand-cut editorial paper collage with imperfect edges, loose ink marks, restrained halftone, asymmetry, and a visibly provisional analog character",
+    "palette": [
+      "deep navy",
+      "graphite",
+      "amber",
+      "muted cyan"
+    ],
+    "continuity_keys": [
+      "left-to-right flow",
+      "central irregular texture",
+      "single subdued continuation",
+      "quiet open right edge"
+    ]
+  },
+  "model_entity_audit": {
+    "audited_model_fields": {
+      "metaphors[signal_funnel]": "abstract signal fragments visually narrow through a hand-drawn filtering mesh into a muted amber path",
+      "negative_prompt": "Exclude embedded text, numerals, interface graphics, logos, flags, maps, faces, documentary scenes, literal real-world objects, technical diagrams, precision targets, endpoint markers, success symbols, factual numbers, countable groups, luminous gold, and authoritative glow. Exclude any visual implication of accuracy, confidence, priority, objectivity, completeness, reliability, value, deployment, scale, superiority, success, or causality.",
+      "prompt.global": "Use case: illustration-story\nAsset type: tg watch telegram ai-native visual-system release sample\nPrimary request: Create an unmistakably hand-made editorial paper-collage illustration of a provisional signal-sorting metaphor. [[prompt_excerpts[funnel_scene][0]]] [[prompt_excerpts[funnel_scene][1]]] [[prompt_excerpts[funnel_scene][2]]]\nStyle/medium: hand-cut editorial paper collage with visible imperfect edges, loose ink marks, restrained halftone, asymmetry, serious neutral tone, unmistakably illustrated, provisional, and analog\nComposition/framing: square composition; generous safe margins; quiet open space on the right; strong contrast readable at reduced scale\nColor palette: deep graphite and navy paper, muted slate, subdued amber, small muted cyan accents\nTruth posture: purely symbolic, visibly interpretive, and uncertain.",
+      "prompt_excerpts[funnel_scene][0]": "Abstract signal fragments drift from the left into one hand-drawn filtering mesh near the center.",
+      "prompt_excerpts[funnel_scene][1]": "The muted amber path continues from the hand-drawn filtering mesh toward the quiet open right edge.",
+      "prompt_excerpts[funnel_scene][2]": "The visible metaphor categories are abstract signal fragments, the hand-drawn filtering mesh, and the muted amber path.",
+      "scene_beats[funnel_scene]": "abstract signal fragments enter a hand-drawn filtering mesh; a muted amber path continues toward the quiet open right edge",
+      "style_bible.continuity_keys[0]": "left-to-right flow",
+      "style_bible.continuity_keys[1]": "central irregular texture",
+      "style_bible.continuity_keys[2]": "single subdued continuation",
+      "style_bible.continuity_keys[3]": "quiet open right edge",
+      "style_bible.palette[0]": "deep navy",
+      "style_bible.palette[1]": "graphite",
+      "style_bible.palette[2]": "amber",
+      "style_bible.palette[3]": "muted cyan",
+      "style_bible.style": "hand-cut editorial paper collage with imperfect edges, loose ink marks, restrained halftone, asymmetry, and a visibly provisional analog character"
+    },
+    "detected_entities": [
+      {
+        "surface": "abstract signal fragments",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "metaphors[signal_funnel]",
+          "prompt_excerpts[funnel_scene][0]",
+          "prompt_excerpts[funnel_scene][2]",
+          "scene_beats[funnel_scene]"
+        ],
+        "field_metaphor_bindings": {
+          "metaphors[signal_funnel]": "signal_funnel",
+          "prompt_excerpts[funnel_scene][0]": "signal_funnel",
+          "prompt_excerpts[funnel_scene][2]": "signal_funnel",
+          "scene_beats[funnel_scene]": "signal_funnel"
+        },
+        "depiction_intent": "include"
+      },
+      {
+        "surface": "hand-drawn filtering mesh",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "metaphors[signal_funnel]",
+          "prompt_excerpts[funnel_scene][0]",
+          "prompt_excerpts[funnel_scene][1]",
+          "prompt_excerpts[funnel_scene][2]",
+          "scene_beats[funnel_scene]"
+        ],
+        "field_metaphor_bindings": {
+          "metaphors[signal_funnel]": "signal_funnel",
+          "prompt_excerpts[funnel_scene][0]": "signal_funnel",
+          "prompt_excerpts[funnel_scene][1]": "signal_funnel",
+          "prompt_excerpts[funnel_scene][2]": "signal_funnel",
+          "scene_beats[funnel_scene]": "signal_funnel"
+        },
+        "depiction_intent": "include"
+      },
+      {
+        "surface": "muted amber path",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "metaphors[signal_funnel]",
+          "prompt_excerpts[funnel_scene][1]",
+          "prompt_excerpts[funnel_scene][2]",
+          "scene_beats[funnel_scene]"
+        ],
+        "field_metaphor_bindings": {
+          "metaphors[signal_funnel]": "signal_funnel",
+          "prompt_excerpts[funnel_scene][1]": "signal_funnel",
+          "prompt_excerpts[funnel_scene][2]": "signal_funnel",
+          "scene_beats[funnel_scene]": "signal_funnel"
+        },
+        "depiction_intent": "include"
+      },
+      {
+        "surface": "embedded text",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "numerals",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "interface graphics",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "logos",
+        "entity_class": "logo",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "flags",
+        "entity_class": "flag",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "maps",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "faces",
+        "entity_class": "person",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "documentary scenes",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "literal real-world objects",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "technical diagrams",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "precision targets",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "endpoint markers",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "success symbols",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "factual numbers",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "countable groups",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "luminous gold",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      },
+      {
+        "surface": "authoritative glow",
+        "entity_class": "symbol",
+        "occurrence_fields": [
+          "negative_prompt"
+        ],
+        "field_metaphor_bindings": {},
+        "depiction_intent": "exclude"
+      }
+    ],
+    "input_sha256": "e9c55f1f7131cf1e7581f9f87b0153f9656f29b9aa448b7e0284cb16d335e0f0",
+    "provenance": {
+      "execution_mode": "live",
+      "provider": "Codex independent model-entity auditor",
+      "model": "gpt-5.6-sol",
+      "run_id": "entity-audit-20260804-release06",
+      "issued_at": "2026-08-04T04:59:56Z"
+    }
+  },
+  "reference_assets": [],
+  "model_entity_inventory": [
+    {
+      "surface": "abstract signal fragments",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "include",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "hand-drawn filtering mesh",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "include",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "muted amber path",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "include",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "embedded text",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "numerals",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "interface graphics",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "logos",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "logo",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "flags",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "flag",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "maps",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "faces",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "person",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "documentary scenes",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "literal real-world objects",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "technical diagrams",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "precision targets",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "endpoint markers",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "success symbols",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "factual numbers",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "countable groups",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "luminous gold",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    },
+    {
+      "surface": "authoritative glow",
+      "metaphor_id": "signal_funnel",
+      "source_claim_id": "summary",
+      "entity_class": "symbol",
+      "depiction_intent": "exclude",
+      "authorization_source_paths": []
+    }
+  ],
+  "required_capabilities": [
+    "llm_planner",
+    "image_generator",
+    "vision_critic",
+    "ocr"
+  ],
+  "sensitivity": "standard",
+  "tone": "neutral",
+  "latency_budget_ms": 360000,
+  "minimum_complementarity_score": 70,
+  "minimum_mobile_score": 75
+}

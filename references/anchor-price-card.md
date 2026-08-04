@@ -84,10 +84,10 @@ visible field must be bound:
     "data.current": {"jsonpath": "$.current_price"},
     "data.anchors[0].value": {"jsonpath": "$.fair_anchor_price"},
     "data.unit": {"jsonpath": "$.unit"},
-    "data.delta_pct": {
+    "data.delta_text": {
       "inputs": ["$.current_price", "$.fair_anchor_price"],
-      "operation": "percent_delta",
-      "verified_result": "-1.563937442502299908003679853"
+      "operation": "format_percent_delta",
+      "verified_result": "-1.563937442502299908003679853%"
     }
   }
 }

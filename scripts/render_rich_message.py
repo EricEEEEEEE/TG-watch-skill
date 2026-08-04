@@ -13,12 +13,24 @@ import json
 import math
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 try:
-    from .visual_spec import VisualDatum, VisualSpec
+    from .jsonpath_utils import parse_jsonpath
+    from .visual_spec import (
+        SemanticRole,
+        VisualDatum,
+        VisualSpec,
+        evidence_path_is_display_authorized,
+    )
 except ImportError:
-    from visual_spec import VisualDatum, VisualSpec  # type: ignore
+    from jsonpath_utils import parse_jsonpath  # type: ignore
+    from visual_spec import (  # type: ignore
+        SemanticRole,
+        VisualDatum,
+        VisualSpec,
+        evidence_path_is_display_authorized,
+    )
 
 
 def _datum_value(datum: VisualDatum) -> str:
@@ -237,30 +249,96 @@ def render_html_fallback(spec: VisualSpec) -> str:
 
 
 def _native_location_payload(spec: VisualSpec) -> Optional[Dict[str, Any]]:
-    """Compile source-traceable point evidence into an internal native carrier."""
+    """Compile one authorized, source-associated point into a native carrier."""
 
-    latitude = None
-    longitude = None
-    latitude_path = ""
-    longitude_path = ""
+    composite_candidates: List[Tuple[float, float, str, str]] = []
+    latitude_candidates: List[Tuple[float, str, Tuple[Any, ...]]] = []
+    longitude_candidates: List[Tuple[float, str, Tuple[Any, ...]]] = []
     for datum in spec.evidence:
-        leaf = datum.source_path.rsplit(".", 1)[-1].lower()
+        if (
+            datum.role is not SemanticRole.GEO_POINT
+            or not evidence_path_is_display_authorized(
+                datum.source_path,
+                datum.representation_authority,
+            )
+        ):
+            continue
         try:
-            numeric = float(datum.value)
+            source_tokens = parse_jsonpath(datum.source_path)
         except (TypeError, ValueError):
             continue
+        decoded: Any = None
+        raw_json = datum.source_value_json
+        if raw_json is not None:
+            try:
+                decoded = json.loads(raw_json)
+            except (TypeError, ValueError, json.JSONDecodeError):
+                decoded = None
+        if isinstance(decoded, Mapping):
+            latitude_keys = [
+                key for key in ("latitude", "lat") if key in decoded
+            ]
+            longitude_keys = [
+                key for key in ("longitude", "lon", "lng") if key in decoded
+            ]
+            if (
+                len(latitude_keys) != 1
+                or len(longitude_keys) != 1
+                or any(key in decoded for key in ("x", "y"))
+            ):
+                continue
+            raw_latitude = decoded[latitude_keys[0]]
+            raw_longitude = decoded[longitude_keys[0]]
+            if (
+                isinstance(raw_latitude, bool)
+                or not isinstance(raw_latitude, (int, float))
+                or isinstance(raw_longitude, bool)
+                or not isinstance(raw_longitude, (int, float))
+            ):
+                continue
+            latitude = float(raw_latitude)
+            longitude = float(raw_longitude)
+            if (
+                math.isfinite(latitude)
+                and math.isfinite(longitude)
+                and -90 <= latitude <= 90
+                and -180 <= longitude <= 180
+            ):
+                composite_candidates.append(
+                    (latitude, longitude, datum.source_path, datum.source_path)
+                )
+
+        leaf = source_tokens[-1].lower() if source_tokens and isinstance(source_tokens[-1], str) else ""
+        if isinstance(decoded, bool) or not isinstance(decoded, (int, float)):
+            continue
+        numeric = float(decoded)
         if not math.isfinite(numeric):
             continue
         if leaf in {"latitude", "lat"}:
-            latitude, latitude_path = numeric, datum.source_path
+            latitude_candidates.append(
+                (numeric, datum.source_path, source_tokens[:-1])
+            )
         elif leaf in {"longitude", "lon", "lng"}:
-            longitude, longitude_path = numeric, datum.source_path
-    if (
-        latitude is None
-        or longitude is None
-        or not -90 <= latitude <= 90
-        or not -180 <= longitude <= 180
-    ):
+            longitude_candidates.append(
+                (numeric, datum.source_path, source_tokens[:-1])
+            )
+
+    if composite_candidates:
+        if (
+            len(composite_candidates) != 1
+            or latitude_candidates
+            or longitude_candidates
+        ):
+            return None
+        latitude, longitude, latitude_path, longitude_path = composite_candidates[0]
+    elif len(latitude_candidates) == 1 and len(longitude_candidates) == 1:
+        latitude, latitude_path, latitude_parent = latitude_candidates[0]
+        longitude, longitude_path, longitude_parent = longitude_candidates[0]
+        if latitude_parent != longitude_parent:
+            return None
+    else:
+        return None
+    if not -90 <= latitude <= 90 or not -180 <= longitude <= 180:
         return None
     return {
         "schema": "tg-watch.native-location.v1",

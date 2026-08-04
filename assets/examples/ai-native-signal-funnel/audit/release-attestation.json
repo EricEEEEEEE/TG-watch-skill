@@ -1,0 +1,31 @@
+{
+  "signed": {
+    "schema_version": "1.0",
+    "domain": "tg-watch.release-attestation.v1",
+    "signature_algorithm": "rsa-pss-sha256",
+    "attestor_id": "tg-watch-independent-release-review",
+    "signing_key_spki_sha256": "ddf7e443032d7dbae578d066951117d890c57df12b151aa0cf7e658da6e86743",
+    "audience": "tg-watch/visual-release",
+    "release_id": "ai-native-signal-funnel-release06",
+    "nonce": "N8wKgsPNkyGqZ_2S3wr3jUUa_JS89zXrlccG8Nkzsgs",
+    "issued_at": "2026-08-04T07:06:31Z",
+    "bundle_file_sha256": "ae326ffb22958e6a0774e4ad1d549c400035eed4fa715e447233a76a53220486",
+    "evidence": {
+      "entity_audit_sha256": "87a87e80e436ea70add7a52bc2510a384a2faa2299c1a47d6a44c609c481770e",
+      "blind_reports_sha256": "8a43182fbfb03dbae0414ff9e50d54d4ac8879a0f881cd89ce3cb0bd3d2ba27f",
+      "grounding_critic_reports_sha256": "10b075f26664d58a30b9316c12ac380ffc06a28d413440cfd5582bc40d45b25c",
+      "independent_safety_reports_sha256": "7df6a789bde5d99909a0c6243822b45c43a68495d083a704e1612e11976d3ad6",
+      "moderation_reports_sha256": "c6713b1e82c17a14a6dbde7350a6b0806eadd4e350a2a2cecfc5b6e6556253ed",
+      "candidate_ocr_reports_sha256": "037168874a2696ea6d7511f5f99d8e2f9258e32d06b3ba49d77f32c2892be0e4",
+      "final_ocr_human_report_sha256": "3338466ebb400aee85cfb054173e65e1912ee161e24003986194fd9173274d10",
+      "preflight_receipt_sha256": "90c6cea3b1a49051419ccf29badaf037698495b01f53822e9300cf0acc55922d",
+      "runtime_policy_artifact_sha256": "e6bc8301562f1e3cd078471d34444c865236343556a4dba00ac15d7e3fc80ade",
+      "capability_snapshot_artifact_sha256": "7f83234ad5c6e964e683ee8bb66df66b2b35c7262e0acfa5b5e5c0a02351d32b",
+      "provider_metadata_artifact_sha256": "f9ad7d72cbfbaa0bbc1c04a428ca38514a9bbf45d2aee3ec13a15b4d539ae7cf",
+      "provider_request_records_sha256": "8f315217ce041ceca09f16faa3b89885ac6aba2a3b2e11b663b4a04396d43aef",
+      "artifact_request_bindings_sha256": "5be5228a9e2e6ec47a971599293c5739eb6f1b657941240a166c35df19f46fe5",
+      "audit_artifact_inventory_sha256": "ad88248b37bc1feee7e9d9098fee4002e1074b8d7816b06053ae734b4209c331"
+    }
+  },
+  "signature_b64": "oavGQTTLNhAqL51cvM+Bpp13/e19P5CxUcV4B6dLL5rNwa772C9rPOGGJQM/CnAAydGaJvf0wh4wfbTYNHPjBtRCojVotMCprqUEnaMhA87pajB6HFv54o9ILfYotCGM5yoizDJvQTU2HIkN0IRzs0ITqfJbj4xt+dV8+PO0hVCJtRyv0+oBM0vqQdsyToFb5h1fc3sXXgEe6UDRWrlLF6ZAYb/hWHxkXxT6fmIQffyhjeJtR5Pb+YgzxEuUPsqd3t7YE2tGLW14qLGLBHGl7vf23+rZUzEnF6WarYdiMMPf/dK0GPqz99OVNslVusVDf7xwOAWwWElXtDVMgdxcNHGsCt7mSEMLRD2dH2Lg8wjUTPvuEODGJv6uc4dXgo46/wjdkExyKGPLmFIs6sUZ8LRxdwzddZxjT0/BeYO9uQg+q8cCKYKfKcWGYdC8aOA4L2hLhSvHR2aDqBUHTtodzNy+ZRPnmrNhheyJgqEet7STpZo9T+7Nn3xNegKKxLro"
+}

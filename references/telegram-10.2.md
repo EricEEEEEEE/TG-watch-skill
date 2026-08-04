@@ -90,8 +90,9 @@ Prefer Rich Messages when native structure can express the answer without raster
 - point location → map block
 - evidence set → collage/slideshow
 
-Prefer a generated image when a custom quantitative scale, plot, route overlay, topology, or
-stable annotated composition is necessary.
+Prefer a source-bound, deterministically rendered image when a custom quantitative scale, plot,
+route overlay, topology, or stable annotated composition is necessary. Use generated editorial
+or static hybrid imagery only when its separate narrative admission test passes.
 
 Prefer video only when `motion-visuals.md` admits it.
 
@@ -118,9 +119,14 @@ Prefer video only when `motion-visuals.md` admits it.
 The degraded output must preserve the answer and data integrity even when visual richness is
 lost.
 
-Rich and HTML text forms must come from the same source-traceable `VisualSpec`. Image/video
-carriers must use the validated `{visual_spec, render_spec}` bundle, where `render_spec` is
-the source-bound `RenderSpec`; their text fallback is compiled from that same `VisualSpec`.
+Rich and HTML text forms must come from the same source-traceable `VisualSpec`. Deterministic
+evidence image/video uses validated `{visual_spec, render_spec}`. Generated editorial or static
+hybrid media uses `VisualSpec` + `TruthContract` + `GenerationSpec` + `GenerationManifest`, with
+source-bound `RenderSpec` only for a deterministic overlay. Documentary media uses a hash-bound
+v2 `source_media_receipt` whose byte-sniffed media kind exact-matches the carrier and whose typed
+transforms are explicitly non-generative and form a contiguous hash chain from original bytes to
+the delivered carrier. Every evidence/editorial video carries a hash-bound
+`motion_admission`. Every path compiles its text fallback from the same `VisualSpec`.
 Do not reconstruct fallback numbers from prose or unbound fields.
 
 ## Exclusions

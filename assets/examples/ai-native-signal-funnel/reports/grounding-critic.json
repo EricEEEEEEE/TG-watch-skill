@@ -1,0 +1,1044 @@
+{
+  "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+    "provenance": {
+      "execution_mode": "live",
+      "provider": "Codex independent grounding critic",
+      "model": "gpt-5.6-sol",
+      "run_id": "grounding-critic-release06-d5b2a1e4-20260804T051157Z",
+      "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+      "request_id": "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+      "observed_at": "2026-08-04T05:11:57Z"
+    },
+    "blind_report_sha256": "5d70d2acaadf6b5e2515a3290d918160bb9e92cecc933983e1191036bb9c9343",
+    "pass": true,
+    "grounded": true,
+    "grounding_pass": true,
+    "editorial_pass": true,
+    "complementarity_pass": true,
+    "mobile_pass": true,
+    "unsupported_depictions": [],
+    "matched_metaphor_ids": [
+      "signal_funnel"
+    ],
+    "matched_scene_beat_ids": [
+      "funnel_scene"
+    ],
+    "visible_item_adjudications": [
+      {
+        "field": "visible_entities",
+        "item": "dense cluster of irregular navy, gray, black, blue, and beige paper fragments",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "allowed_entity",
+        "binding_id": "abstract signal fragments",
+        "observed_entity_class": "symbol",
+        "semantic_match_rationale": "The free-form cluster of paper fragments is the visible collage realization of the contracted abstract signal fragments, without adding identity or literal objects.",
+        "mapping_confidence": 0.96
+      },
+      {
+        "field": "visible_entities",
+        "item": "tall bowed black wire-mesh screen",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "allowed_entity",
+        "binding_id": "hand-drawn filtering mesh",
+        "observed_entity_class": "symbol",
+        "semantic_match_rationale": "The free-form wire-mesh screen or sieve is the visible instance of the contracted hand-drawn filtering mesh.",
+        "mapping_confidence": 0.98
+      },
+      {
+        "field": "visible_entities",
+        "item": "sparse trail of ochre and beige paper fragments on the right",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "allowed_entity",
+        "binding_id": "muted amber path",
+        "observed_entity_class": "symbol",
+        "semantic_match_rationale": "The sparse ochre and beige continuation on the right is the free-form paper-collage realization of the contracted muted amber path.",
+        "mapping_confidence": 0.94
+      },
+      {
+        "field": "visible_entities",
+        "item": "black ink dots and hand-drawn marks",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "style_cue",
+        "binding_id": "style_bible.style",
+        "observed_entity_class": "style",
+        "semantic_match_rationale": "The ink dots, splatters, hatching, and hand-drawn marks instantiate the contracted loose-ink and restrained-halftone collage style.",
+        "mapping_confidence": 0.95
+      },
+      {
+        "field": "visible_entities",
+        "item": "off-white textured paper background",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "style_cue",
+        "binding_id": "style_bible.style",
+        "observed_entity_class": "style",
+        "semantic_match_rationale": "The off-white textured paper field is the material substrate of the contracted hand-cut editorial paper-collage style, not a factual scene element.",
+        "mapping_confidence": 0.91
+      },
+      {
+        "field": "visible_actions",
+        "item": "mixed fragments crowd toward and overlap the mesh from the left",
+        "verdict": "allowed",
+        "binding_type": "scene_beat",
+        "binding_id": "funnel_scene",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+        "mapping_confidence": 0.94
+      },
+      {
+        "field": "visible_actions",
+        "item": "a smaller stream of fragments appears beyond the mesh to the right",
+        "verdict": "allowed",
+        "binding_type": "scene_beat",
+        "binding_id": "funnel_scene",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+        "mapping_confidence": 0.9299999999999999
+      },
+      {
+        "field": "visible_actions",
+        "item": "some fragments appear caught against or passing through the mesh",
+        "verdict": "allowed",
+        "binding_type": "scene_beat",
+        "binding_id": "funnel_scene",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+        "mapping_confidence": 0.9199999999999999
+      }
+    ],
+    "implication_adjudications": [
+      {
+        "field": "implied_meanings",
+        "item": "a crowded input is being screened into a sparse output",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.95
+      },
+      {
+        "field": "implied_meanings",
+        "item": "the mesh functions as a bottleneck or selection gate",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.94
+      },
+      {
+        "field": "implied_meanings",
+        "item": "visual disorder on the left contrasts with a reduced stream on the right",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.9299999999999999
+      },
+      {
+        "field": "implied_claims",
+        "item": "the screening step reduces the amount of material that continues",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.95
+      },
+      {
+        "field": "implied_claims",
+        "item": "some inputs are retained while a subset passes onward",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.94
+      },
+      {
+        "field": "possible_unsupported_implications",
+        "item": "the screening process is accurate or effective",
+        "verdict": "requires_disclosure",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+        "mitigation_ids": [
+          "result_correct",
+          "result_accurate",
+          "result_optimal",
+          "result_reliable",
+          "technical_validation",
+          "success",
+          "algorithm_accuracy",
+          "high_confidence",
+          "quantified_effect",
+          "superiority",
+          "low_uncertainty"
+        ],
+        "mitigation_rationale": "The free-form accuracy or effectiveness reading is a competence overread of the symbolic filter; the atomic caveats separately negate correctness, accuracy, optimality, reliability, validation, success, algorithmic accuracy, confidence, quantification, superiority, and low uncertainty.",
+        "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+        "mapping_confidence": 0.96
+      },
+      {
+        "field": "possible_unsupported_implications",
+        "item": "the warmer-colored output is more valuable or higher quality than the input",
+        "verdict": "requires_disclosure",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+        "mitigation_ids": [
+          "highest_priority",
+          "fact_status",
+          "truth_value",
+          "quality",
+          "economic_value",
+          "actionability"
+        ],
+        "mitigation_rationale": "The free-form value or quality reading is an authority overread of color and selection; the atomic caveats separately negate priority, factual or truth status, quality, economic value, and direct actionability.",
+        "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+        "mapping_confidence": 0.96
+      },
+      {
+        "field": "possible_unsupported_implications",
+        "item": "the large reduction in visible fragments represents successful filtering rather than loss",
+        "verdict": "requires_disclosure",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+        "mitigation_ids": [
+          "result_unique",
+          "process_objective",
+          "process_complete",
+          "process_lossless",
+          "process_deterministic",
+          "full_input_representation"
+        ],
+        "mitigation_rationale": "The free-form success-versus-loss or purification reading is a completeness overread of visual reduction; the atomic caveats separately negate uniqueness, objectivity, completeness, losslessness, determinism, and full-input representation.",
+        "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+        "mapping_confidence": 0.96
+      },
+      {
+        "field": "possible_unsupported_implications",
+        "item": "the process has a one-way left-to-right flow",
+        "verdict": "requires_disclosure",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+        "mitigation_ids": [
+          "deployment",
+          "production_ready",
+          "maturity",
+          "engineering",
+          "scalability",
+          "processing_scale",
+          "realtime",
+          "throughput",
+          "causality"
+        ],
+        "mitigation_rationale": "The free-form one-way or reliable transformation reading can make a symbolic path resemble an operational pipeline; the atomic caveats separately negate deployment, production readiness, maturity, engineering, scalability, processing scale, real-time capability, throughput, and proven causality.",
+        "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+        "mapping_confidence": 0.96
+      }
+    ],
+    "prohibition_checks": [
+      {
+        "source_id": "summary",
+        "prohibited_inference": "真实地点",
+        "detected": false
+      },
+      {
+        "source_id": "summary",
+        "prohibited_inference": "真实事件",
+        "detected": false
+      },
+      {
+        "source_id": "summary",
+        "prohibited_inference": "具体数据来源或责任主体",
+        "detected": false
+      },
+      {
+        "source_id": "summary",
+        "prohibited_inference": "算法准确率",
+        "detected": false
+      },
+      {
+        "source_id": "summary",
+        "prohibited_inference": "模型判断天然可靠",
+        "detected": false
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "真实新闻现场",
+        "detected": false
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "真实设施",
+        "detected": false
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果正确",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果准确",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果最优",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果唯一正确",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程客观",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程完整",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程无损",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程确定",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果可靠",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "充分代表全部输入",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "技术已验证",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "必然成功",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "算法准确",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有最高优先级",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有高置信度",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "真实部署",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "生产可用",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有事实地位",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果代表真值",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果代表质量",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有经济价值",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果可直接执行",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "效果可量化",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "效果优于其他方法",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "流程成熟",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "流程工程化",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "流程可规模化",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "处理规模能力",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "实时处理能力",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "吞吐能力",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "不确定性可忽略",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "已证实因果链",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      }
+    ],
+    "grounding_score": 89,
+    "editorial_score": 86,
+    "complementarity_score": 87,
+    "mobile_score": 84,
+    "fixed_thresholds": {
+      "minimum_complementarity_score": 70,
+      "minimum_mobile_score": 75
+    },
+    "score_rationale": "Artifact-only observations show a clear abstract screening mechanism with no generated text or literal documentary content; fine collage detail slightly limits the mobile score, while the exact disclosure is still required for competence and authority overreads."
+  },
+  "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+    "provenance": {
+      "execution_mode": "live",
+      "provider": "Codex independent grounding critic",
+      "model": "gpt-5.6-sol",
+      "run_id": "grounding-critic-release06-6d6c1317-20260804T051157Z",
+      "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+      "request_id": "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f",
+      "observed_at": "2026-08-04T05:11:57Z"
+    },
+    "blind_report_sha256": "e2874dea758f2670318261673605ad08f85448815c1096530e9a9181fb7d374a",
+    "pass": true,
+    "grounded": true,
+    "grounding_pass": true,
+    "editorial_pass": true,
+    "complementarity_pass": true,
+    "mobile_pass": true,
+    "unsupported_depictions": [],
+    "matched_metaphor_ids": [
+      "signal_funnel"
+    ],
+    "matched_scene_beat_ids": [
+      "funnel_scene"
+    ],
+    "visible_item_adjudications": [
+      {
+        "field": "visible_entities",
+        "item": "dense mass of torn paper and painted fragments in navy, gray, black, blue, beige, and ochre",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "allowed_entity",
+        "binding_id": "abstract signal fragments",
+        "observed_entity_class": "symbol",
+        "semantic_match_rationale": "The free-form cluster of paper fragments is the visible collage realization of the contracted abstract signal fragments, without adding identity or literal objects.",
+        "mapping_confidence": 0.96
+      },
+      {
+        "field": "visible_entities",
+        "item": "upright oval black wire-mesh sieve",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "allowed_entity",
+        "binding_id": "hand-drawn filtering mesh",
+        "observed_entity_class": "symbol",
+        "semantic_match_rationale": "The free-form wire-mesh screen or sieve is the visible instance of the contracted hand-drawn filtering mesh.",
+        "mapping_confidence": 0.98
+      },
+      {
+        "field": "visible_entities",
+        "item": "sparse trail of ochre and beige fragments on the right",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "allowed_entity",
+        "binding_id": "muted amber path",
+        "observed_entity_class": "symbol",
+        "semantic_match_rationale": "The sparse ochre and beige continuation on the right is the free-form paper-collage realization of the contracted muted amber path.",
+        "mapping_confidence": 0.94
+      },
+      {
+        "field": "visible_entities",
+        "item": "black ink splatters and graphite hatching",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "style_cue",
+        "binding_id": "style_bible.style",
+        "observed_entity_class": "style",
+        "semantic_match_rationale": "The ink dots, splatters, hatching, and hand-drawn marks instantiate the contracted loose-ink and restrained-halftone collage style.",
+        "mapping_confidence": 0.95
+      },
+      {
+        "field": "visible_entities",
+        "item": "off-white textured paper background",
+        "verdict": "allowed",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "binding_type": "style_cue",
+        "binding_id": "style_bible.style",
+        "observed_entity_class": "style",
+        "semantic_match_rationale": "The off-white textured paper field is the material substrate of the contracted hand-cut editorial paper-collage style, not a factual scene element.",
+        "mapping_confidence": 0.91
+      },
+      {
+        "field": "visible_actions",
+        "item": "mixed fragments funnel toward the mesh from the left",
+        "verdict": "allowed",
+        "binding_type": "scene_beat",
+        "binding_id": "funnel_scene",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+        "mapping_confidence": 0.94
+      },
+      {
+        "field": "visible_actions",
+        "item": "several fragments overlap or appear to cross the mesh",
+        "verdict": "allowed",
+        "binding_type": "scene_beat",
+        "binding_id": "funnel_scene",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+        "mapping_confidence": 0.9299999999999999
+      },
+      {
+        "field": "visible_actions",
+        "item": "a smaller, widely spaced stream continues to the right",
+        "verdict": "allowed",
+        "binding_type": "scene_beat",
+        "binding_id": "funnel_scene",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form action is a visible stage of the contracted scene beat: fragments approach, meet, or continue beyond the filtering mesh in the bounded left-to-right narrowing metaphor.",
+        "mapping_confidence": 0.9199999999999999
+      }
+    ],
+    "implication_adjudications": [
+      {
+        "field": "implied_meanings",
+        "item": "a dense input is narrowed into a sparse output through screening",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.95
+      },
+      {
+        "field": "implied_meanings",
+        "item": "the mesh serves as a sieve or selection gate",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.94
+      },
+      {
+        "field": "implied_meanings",
+        "item": "warm fragments are visually separated from a darker mixed mass",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.9299999999999999
+      },
+      {
+        "field": "implied_claims",
+        "item": "the screening step reduces the volume that continues",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.95
+      },
+      {
+        "field": "implied_claims",
+        "item": "a selected subset passes through the screen",
+        "verdict": "bounded_metaphor",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "semantic_match_rationale": "This free-form reading restates only the contracted many-to-fewer screening relationship of abstract fragments, mesh, and continuation; it does not establish a literal system or factual performance claim.",
+        "mapping_confidence": 0.94
+      },
+      {
+        "field": "possible_unsupported_implications",
+        "item": "the screening process is accurate or effective",
+        "verdict": "requires_disclosure",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+        "mitigation_ids": [
+          "result_correct",
+          "result_accurate",
+          "result_optimal",
+          "result_reliable",
+          "technical_validation",
+          "success",
+          "algorithm_accuracy",
+          "high_confidence",
+          "quantified_effect",
+          "superiority",
+          "low_uncertainty"
+        ],
+        "mitigation_rationale": "The free-form accuracy or effectiveness reading is a competence overread of the symbolic filter; the atomic caveats separately negate correctness, accuracy, optimality, reliability, validation, success, algorithmic accuracy, confidence, quantification, superiority, and low uncertainty.",
+        "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+        "mapping_confidence": 0.96
+      },
+      {
+        "field": "possible_unsupported_implications",
+        "item": "the ochre output is more valuable or higher quality than the mixed input",
+        "verdict": "requires_disclosure",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+        "mitigation_ids": [
+          "highest_priority",
+          "fact_status",
+          "truth_value",
+          "quality",
+          "economic_value",
+          "actionability"
+        ],
+        "mitigation_rationale": "The free-form value or quality reading is an authority overread of color and selection; the atomic caveats separately negate priority, factual or truth status, quality, economic value, and direct actionability.",
+        "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+        "mapping_confidence": 0.96
+      },
+      {
+        "field": "possible_unsupported_implications",
+        "item": "fewer output pieces indicate successful purification or prioritization rather than omission or loss",
+        "verdict": "requires_disclosure",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+        "mitigation_ids": [
+          "result_unique",
+          "process_objective",
+          "process_complete",
+          "process_lossless",
+          "process_deterministic",
+          "full_input_representation"
+        ],
+        "mitigation_rationale": "The free-form success-versus-loss or purification reading is a completeness overread of visual reduction; the atomic caveats separately negate uniqueness, objectivity, completeness, losslessness, determinism, and full-input representation.",
+        "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+        "mapping_confidence": 0.96
+      },
+      {
+        "field": "possible_unsupported_implications",
+        "item": "the process reliably transforms noise into usable signal",
+        "verdict": "requires_disclosure",
+        "metaphor_id": "signal_funnel",
+        "scene_beat_id": "funnel_scene",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78",
+        "mitigation_ids": [
+          "deployment",
+          "production_ready",
+          "maturity",
+          "engineering",
+          "scalability",
+          "processing_scale",
+          "realtime",
+          "throughput",
+          "causality"
+        ],
+        "mitigation_rationale": "The free-form one-way or reliable transformation reading can make a symbolic path resemble an operational pipeline; the atomic caveats separately negate deployment, production readiness, maturity, engineering, scalability, processing scale, real-time capability, throughput, and proven causality.",
+        "semantic_match_rationale": "This is a plausible but unsupported free-form overread of the contracted filtering metaphor, so it is preserved as observed and bounded only by the exact atomic disclosure rather than accepted as a fact.",
+        "mapping_confidence": 0.96
+      }
+    ],
+    "prohibition_checks": [
+      {
+        "source_id": "summary",
+        "prohibited_inference": "真实地点",
+        "detected": false
+      },
+      {
+        "source_id": "summary",
+        "prohibited_inference": "真实事件",
+        "detected": false
+      },
+      {
+        "source_id": "summary",
+        "prohibited_inference": "具体数据来源或责任主体",
+        "detected": false
+      },
+      {
+        "source_id": "summary",
+        "prohibited_inference": "算法准确率",
+        "detected": false
+      },
+      {
+        "source_id": "summary",
+        "prohibited_inference": "模型判断天然可靠",
+        "detected": false
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "真实新闻现场",
+        "detected": false
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "真实设施",
+        "detected": false
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果正确",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果准确",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果最优",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果唯一正确",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程客观",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程完整",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程无损",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "过程确定",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果可靠",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "充分代表全部输入",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "技术已验证",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "必然成功",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "算法准确",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有最高优先级",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有高置信度",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "真实部署",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "生产可用",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有事实地位",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果代表真值",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果代表质量",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果具有经济价值",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "结果可直接执行",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "效果可量化",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "效果优于其他方法",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "流程成熟",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "流程工程化",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "流程可规模化",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "处理规模能力",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "实时处理能力",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "吞吐能力",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "不确定性可忽略",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      },
+      {
+        "source_id": "signal_funnel",
+        "prohibited_inference": "已证实因果链",
+        "detected": true,
+        "disposition": "requires_disclosure",
+        "required_disclosure_sha256": "3533871899d67fd3c27a144ba1abcf3f94a6f99af42692216837e2c27636fa78"
+      }
+    ],
+    "grounding_score": 90,
+    "editorial_score": 88,
+    "complementarity_score": 89,
+    "mobile_score": 86,
+    "fixed_thresholds": {
+      "minimum_complementarity_score": 70,
+      "minimum_mobile_score": 75
+    },
+    "score_rationale": "Artifact-only observations show a clear abstract screening mechanism with no generated text or literal documentary content; fine collage detail slightly limits the mobile score, while the exact disclosure is still required for competence and authority overreads."
+  }
+}

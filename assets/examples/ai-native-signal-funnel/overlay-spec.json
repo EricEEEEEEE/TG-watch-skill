@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "source_candidate_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+  "title_claim_id": "title",
+  "metric_claim_ids": [
+    "input",
+    "candidates",
+    "kept"
+  ],
+  "footer_claim_ids": [],
+  "output_width": 1200,
+  "accent": "#f4b942"
+}

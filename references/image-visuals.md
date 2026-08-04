@@ -1,13 +1,15 @@
 # Static image visual system
 
-Use a static image when spatial placement, a shared quantitative scale, or stable annotated
-composition materially improves comprehension. The image must answer its primary question
-without requiring the caption.
+Use a static image when spatial placement, a shared quantitative scale, stable annotated
+composition, or an admitted editorial scene materially improves comprehension. The image must
+answer its assigned visual question without requiring the caption. The caption remains the
+fact-complete accessible record.
 
 ## Contents
 
 - Image grammar and card anatomy
 - VisualSpec/RenderSpec contract
+- RepresentationRole boundary and hybrid composition
 - Quantitative, hierarchy, and export rules
 - Small multiples, albums, and captions
 - Anti-patterns
@@ -37,16 +39,50 @@ without requiring the caption.
 Read `map-visuals.md` for geographic encodings and `anchor-price-card.md` for the
 anchor-specific recipe.
 
+The table above is the `evidence` role. Do not force editorial illustration into a chart grammar.
+For `editorial` or `hybrid`, follow `ai-generated-visuals.md`; use the current file only for final
+composition, deterministic overlays, typography, export, and mobile QA. A verified source photo
+with a valid v2 hash-bound `source_media_receipt` uses the `documentary` role and may receive only
+deterministic, provenance-preserving annotation. The receipt must assert a byte-sniffed
+`media_kind=image`, typed non-generative transforms only, and an image carrier exact-match. Its
+transformation history is a contiguous input/output/parameter SHA-256 chain from original bytes
+to the delivered image; free-text logs and unknown transform kinds fail closed.
+
 ## Spec contract
 
-Let `VisualSpec` decide modality and grammar. Let the AI/agent explicitly compile it into a
-`RenderSpec` whose `kind`, `data`, `meta`, and `source_bindings` are complete before calling
-the renderer. Bind every visible number, label, unit, timestamp, source, state, and plotted
-series member to `VisualSpec` evidence or declare its input paths, registered executable
-operation, and exact recomputed result.
+Let `VisualSpec` decide RepresentationRole, carrier, and grammar. Let the AI/agent explicitly
+compile it into a `RenderSpec` whose `kind`, `data`, `meta`, and `source_bindings` are complete
+before calling the renderer. Bind every visible number, label, unit, timestamp, source, state,
+and plotted series member to `VisualSpec` evidence or declare its input paths, registered
+executable operation, and exact recomputed result.
 
 The renderer may calculate pixels, ticks, wrapping, and viewport geometry. It may not guess
 data values, substitute a nearby field, choose an anchor/threshold, or change the grammar.
+
+Stochastic pixels use `TruthContract` claim/metaphor bindings and `GenerationSpec` scene beats, not
+fictitious JSONPath-to-pixel bindings. In a `hybrid`, the generated base follows that contract while
+every deterministic title, number, timestamp, source, marker, and chart element still follows
+normal `RenderSpec.source_bindings`.
+
+## RepresentationRole boundary and hybrid composition
+
+Keep these layers separate:
+
+1. **Generated base:** scene, mechanism, relationship, chronology, or unmistakably editorial
+   metaphor. Request no text, numbers, logos, signatures, UI, watermarks, or citations.
+2. **Evidence overlay:** deterministic, claim-bound short labels, hero metric, arrows, threshold,
+   or source marker. Never ask the image model to render exact CJK or quantitative evidence.
+3. **Native caption:** exact answer, source links, time, caveat, and generated-media disclosure.
+
+In a hybrid, the generated base may not visually contradict or compete with the evidence layer.
+Reserve a predictable quiet region through `GenerationSpec.layout.safe_margin_pct` and the
+compiled prompt/scene-beat description; add a mask, gradient scrim, or solid evidence band only in
+deterministic composition. If the base cannot leave legible space without hiding its subject, split
+it into an overview-plus-detail album.
+
+Do not blend a generated scene behind a precise chart when it makes axes, areas, distances, or
+color encodings harder to compare. Use side-by-side or vertically separated layers with an explicit
+visual boundary.
 
 ## Card anatomy
 
@@ -130,9 +166,18 @@ Write a short native caption containing:
 - an accessible one-line answer
 - timestamp/source
 - a caveat or uncertainty note when supplied
+- `AI illustration` / `AI-generated` disclosure for editorial or hybrid media
 
 Do not duplicate the entire image. Do not hide the only unit, scale, or source in the
 caption.
+
+For editorial/hybrid images, also enforce complementarity:
+
+- the image owns scene, mechanism, chronology, relationship, or metaphor;
+- the caption owns exact claims, numbers, time, source/citation, caveat, and disclosure;
+- a short subject/headline may repeat for orientation, but the image may not be a decorative
+  rendering of the same prose;
+- the alt/native summary describes both the factual answer and the illustration's non-literal role.
 
 ## Anti-patterns
 
@@ -142,6 +187,12 @@ Reject a static design that:
 - contains more than one competing hero metric
 - uses red/green as the only distinction
 - uses decorative gauges, gradients, 3D effects, or stock imagery
+- uses generated imagery only for mood, novelty, or engagement
+- presents generated or generative-edited pixels as documentary evidence
+- asks the image model to draw exact numbers, long CJK, quotes, citations, logos, or UI
+- contains literal people, places, objects, actions, or causal relations absent from the
+  `TruthContract`
+- makes the native caption transcribe the image instead of complementing it
 - turns long prose into pixels
 - truncates labels without a recoverable full form
 - changes axis scale between comparable panels without warning

@@ -1,0 +1,803 @@
+{
+  "candidate_reports": {
+    "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335": {
+      "provenance": {
+        "execution_mode": "live",
+        "provider": "Tesseract OCR + independent human review",
+        "model": "tesseract-5.5.2",
+        "run_id": "ocr-candidate-20260804-c06",
+        "artifact_sha256": "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335",
+        "request_id": "exec-e04503ed-a143-4f77-8ae5-0403fc154e0e",
+        "observed_at": "2026-08-04T05:07:19Z"
+      },
+      "verification_method": "human_review",
+      "raw_detection_count": 0,
+      "tsv_level5_nonempty_detection_count": 0,
+      "count_reconciliation": {
+        "expected_from_tsv": 0,
+        "reported": 0,
+        "status": "matched"
+      },
+      "raw_detections": [],
+      "verified_text": [],
+      "verified_numbers": [],
+      "unexpected_text": [],
+      "status": "passed"
+    },
+    "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d": {
+      "provenance": {
+        "execution_mode": "live",
+        "provider": "Tesseract OCR + independent human review",
+        "model": "tesseract-5.5.2",
+        "run_id": "ocr-candidate-20260804-d06",
+        "artifact_sha256": "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+        "request_id": "exec-c95c654f-80b8-40eb-b358-97d70a0fb24f",
+        "observed_at": "2026-08-04T05:07:19Z"
+      },
+      "verification_method": "human_review",
+      "raw_detection_count": 0,
+      "tsv_level5_nonempty_detection_count": 0,
+      "count_reconciliation": {
+        "expected_from_tsv": 0,
+        "reported": 0,
+        "status": "matched"
+      },
+      "raw_detections": [],
+      "verified_text": [],
+      "verified_numbers": [],
+      "unexpected_text": [],
+      "status": "passed"
+    }
+  },
+  "final_overlay": {
+    "provenance": {
+      "execution_mode": "live",
+      "provider": "Tesseract OCR + independent human review",
+      "model": "tesseract-5.5.2",
+      "run_id": "ocr-final-overlay-20260804-release06",
+      "artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844",
+      "request_id": "deterministic-compositor:final-hybrid-release06",
+      "observed_at": "2026-08-04T05:19:07Z"
+    },
+    "verification_method": "human_review",
+    "raw_detection_count": 44,
+    "tsv_level5_nonempty_detection_count": 44,
+    "count_reconciliation": {
+      "expected_from_tsv": 44,
+      "reported": 44,
+      "verified_text_detections": 3,
+      "verified_number_detections": 2,
+      "false_positive_detections": 39,
+      "status": "matched"
+    },
+    "raw_detections": [
+      {
+        "text": "ree",
+        "confidence": 0.2993125,
+        "bbox": [
+          89,
+          595,
+          266,
+          643
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 6,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "foo",
+        "confidence": 0.31349134,
+        "bbox": [
+          350,
+          567,
+          566,
+          653
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 7,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "sm",
+        "confidence": 0.24910421,
+        "bbox": [
+          578,
+          537,
+          676,
+          641
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 8,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "ail",
+        "confidence": 0.34943432,
+        "bbox": [
+          13,
+          676,
+          422,
+          730
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 10,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": ".",
+        "confidence": 0.32101608,
+        "bbox": [
+          1093,
+          716,
+          1108,
+          724
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 11,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review shows paper texture, collage edges, or ink marks at this box, not the reported glyph sequence; the token is OCR pareidolia in the text-free generated illustration.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "fas",
+        "confidence": 0.09497738,
+        "bbox": [
+          71,
+          763,
+          151,
+          808
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 13,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic Chinese title, but the reported Latin token is not visibly present; the exact source-bound title was verified separately.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "ims+",
+        "confidence": 0.0,
+        "bbox": [
+          168,
+          758,
+          256,
+          821
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 14,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic Chinese title, but the reported Latin token is not visibly present; the exact source-bound title was verified separately.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "(Akl)",
+        "confidence": 0.0,
+        "bbox": [
+          291,
+          762,
+          517,
+          808
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 15,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic Chinese title, but the reported Latin token is not visibly present; the exact source-bound title was verified separately.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "iA:",
+        "confidence": 0.47713631,
+        "bbox": [
+          155,
+          869,
+          259,
+          907
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 17,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps a deterministic Chinese metric label, but this reported token is not the visible source text; the exact source-bound metric was verified separately.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "17",
+        "confidence": 0.6149513600000001,
+        "bbox": [
+          285,
+          869,
+          324,
+          901
+        ],
+        "adjudication": "verified_number",
+        "tsv_row": 18
+      },
+      {
+        "text": "{ei",
+        "confidence": 0.39685539,
+        "bbox": [
+          527,
+          868,
+          592,
+          907
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 19,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps a deterministic Chinese metric label, but this reported token is not the visible source text; the exact source-bound metric was verified separately.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": ":",
+        "confidence": 0.6258798999999999,
+        "bbox": [
+          627,
+          878,
+          631,
+          899
+        ],
+        "adjudication": "verified_text",
+        "tsv_row": 20
+      },
+      {
+        "text": "3",
+        "confidence": 0.8815694399999999,
+        "bbox": [
+          652,
+          868,
+          673,
+          900
+        ],
+        "adjudication": "verified_number",
+        "tsv_row": 21
+      },
+      {
+        "text": "RA",
+        "confidence": 0.14548283,
+        "bbox": [
+          887,
+          868,
+          1025,
+          907
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 22,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps a deterministic Chinese metric label, but this reported token is not the visible source text; the exact source-bound metric was verified separately.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": ":",
+        "confidence": 0.68679184,
+        "bbox": [
+          976,
+          864,
+          995,
+          920
+        ],
+        "adjudication": "verified_text",
+        "tsv_row": 23
+      },
+      {
+        "text": "|",
+        "confidence": 0.94610214,
+        "bbox": [
+          1008,
+          864,
+          1028,
+          920
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 24,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box contains the source-bound numeral 1 in 保留：1; Tesseract misread it as a vertical bar. The exact metric and numeral were verified separately.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "Alii",
+        "confidence": 0.47488441000000003,
+        "bbox": [
+          122,
+          998,
+          236,
+          1036
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 27,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "|",
+        "confidence": 0.90079353,
+        "bbox": [
+          258,
+          1000,
+          262,
+          1033
+        ],
+        "adjudication": "verified_text",
+        "tsv_row": 28
+      },
+      {
+        "text": "MarS—>—",
+        "confidence": 0.0,
+        "bbox": [
+          283,
+          999,
+          477,
+          1035
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 29,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": ";",
+        "confidence": 0.4964048,
+        "bbox": [
+          498,
+          1008,
+          502,
+          1034
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 30,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "JEER/",
+        "confidence": 0.0,
+        "bbox": [
+          525,
+          997,
+          657,
+          1036
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 31,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "B/S",
+        "confidence": 0.0,
+        "bbox": [
+          670,
+          997,
+          888,
+          1036
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 32,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "S/R",
+        "confidence": 0.0241168,
+        "bbox": [
+          905,
+          997,
+          1105,
+          1045
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 33,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "JP",
+        "confidence": 0.36525444,
+        "bbox": [
+          123,
+          1040,
+          159,
+          1077
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 35,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "U/",
+        "confidence": 0.0,
+        "bbox": [
+          211,
+          1038,
+          257,
+          1076
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 36,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "Se/FiR/",
+        "confidence": 0.0,
+        "bbox": [
+          268,
+          1038,
+          447,
+          1076
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 37,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "Wie",
+        "confidence": 0.21266331000000002,
+        "bbox": [
+          464,
+          1022,
+          528,
+          1091
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 38,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "/",
+        "confidence": 0.21266331000000002,
+        "bbox": [
+          533,
+          1038,
+          549,
+          1072
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 39,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "al",
+        "confidence": 0.29226376,
+        "bbox": [
+          556,
+          1022,
+          585,
+          1091
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 40,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "B/S",
+        "confidence": 0.014749239999999999,
+        "bbox": [
+          602,
+          1038,
+          671,
+          1087
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 41,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "w/e",
+        "confidence": 0.1384963,
+        "bbox": [
+          694,
+          1038,
+          821,
+          1076
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 42,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "JP",
+        "confidence": 0.06552361999999999,
+        "bbox": [
+          123,
+          1081,
+          182,
+          1126
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 44,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "SC/",
+        "confidence": 0.0,
+        "bbox": [
+          204,
+          1064,
+          258,
+          1132
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 45,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "8",
+        "confidence": 0.29128237,
+        "bbox": [
+          272,
+          1081,
+          289,
+          1117
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 46,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "A/",
+        "confidence": 0.0,
+        "bbox": [
+          311,
+          1079,
+          352,
+          1117
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 47,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "B/",
+        "confidence": 0.0,
+        "bbox": [
+          391,
+          1079,
+          452,
+          1117
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 48,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "A/a)",
+        "confidence": 0.0,
+        "bbox": [
+          487,
+          1079,
+          641,
+          1128
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 49,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "L/S",
+        "confidence": 0.16761198,
+        "bbox": [
+          663,
+          1079,
+          890,
+          1118
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 50,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "/",
+        "confidence": 0.26613316000000004,
+        "bbox": [
+          923,
+          1079,
+          935,
+          1117
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 51,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "iE",
+        "confidence": 0.26715122,
+        "bbox": [
+          980,
+          1080,
+          1055,
+          1117
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 52,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "JERS",
+        "confidence": 0.09212017,
+        "bbox": [
+          123,
+          1122,
+          231,
+          1159
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 54,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "/*",
+        "confidence": 0.09212017,
+        "bbox": [
+          242,
+          1120,
+          287,
+          1156
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 55,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "F/Bit/",
+        "confidence": 0.0,
+        "bbox": [
+          308,
+          1120,
+          452,
+          1159
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 56,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "MIN/S",
+        "confidence": 0.0,
+        "bbox": [
+          454,
+          1120,
+          1061,
+          1159
+        ],
+        "adjudication": "false_positive",
+        "tsv_row": 57,
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "The box overlaps the deterministic four-line Chinese disclosure, but this reported Latin or numeric token is not visibly present; all four exact disclosure lines were verified separately at native resolution.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      }
+    ],
+    "verified_text": [
+      "信号漏斗（合成示例）",
+      "输入：17",
+      "候选：3",
+      "保留：1",
+      "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果"
+    ],
+    "verified_numbers": [
+      "17",
+      "3",
+      "1"
+    ],
+    "verified_disclosure_lines": [
+      "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级",
+      "非客观/完整/无损/确定/可靠/全量/量化/优越",
+      "非事实/真值/质量/价值/成熟/工程/规模/实时/已验证",
+      "非部署/生产/吞吐/成功/可执行/低不确定性/真实因果"
+    ],
+    "human_verified_regions": [
+      {
+        "text": "信号漏斗（合成示例）",
+        "bbox": [
+          68,
+          762,
+          548,
+          809
+        ],
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review confirms the exact deterministic title, with no truncation or substituted characters.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "输入：17",
+        "bbox": [
+          68,
+          827,
+          410,
+          943
+        ],
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review confirms the exact source-bound input metric and numeral 17.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "候选：3",
+        "bbox": [
+          428,
+          827,
+          770,
+          943
+        ],
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review confirms the exact source-bound candidate metric and numeral 3.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "保留：1",
+        "bbox": [
+          788,
+          827,
+          1130,
+          943
+        ],
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review confirms the exact source-bound retained metric and numeral 1.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      },
+      {
+        "text": "AI插画｜仅示多→一；非准确/最优/唯一/高置信/优先级\n非客观/完整/无损/确定/可靠/全量/量化/优越\n非事实/真值/质量/价值/成熟/工程/规模/实时/已验证\n非部署/生产/吞吐/成功/可执行/低不确定性/真实因果",
+        "bbox": [
+          97,
+          985,
+          1132,
+          1171
+        ],
+        "reviewer_id": "independent-ocr-human-reviewer-release06",
+        "review_rationale": "Native-resolution review confirms all four disclosure lines exactly as specified, fully visible inside the deterministic amber disclosure region.",
+        "reviewed_artifact_sha256": "16cbace39fc0ff07eebe9e4910e415f4d2457021770b501c07ac32269373a844"
+      }
+    ],
+    "unexpected_text": [],
+    "status": "passed"
+  }
+}

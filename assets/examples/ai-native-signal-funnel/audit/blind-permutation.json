@@ -1,0 +1,9 @@
+{
+  "candidate_hashes": [
+    "6d6c1317719c34de4c1feecf71ca7023255a8b518791e642def1833e6f9a446d",
+    "d5b2a1e476384d1a9876a97db223fd8e360681a2c145239ed45e2e2a1652f335"
+  ],
+  "input_scope": "artifact_only",
+  "prompt_or_caption_provided": false,
+  "note": "Review order is recorded independently of selection order."
+}
